@@ -79,7 +79,7 @@ const Declaration = () => {
                 <div className="text-center mb-12">
                     <div className="inline-flex items-center gap-2 px-4 py-2 border border-orange-200/20 rounded-full text-orange-200 text-sm font-semibold uppercase tracking-wider mb-4 animate-pulse">
                         <HiOutlineSpeakerphone className="text-lg" />
-                        21 Days of Declaration, Fasting, Worship and Praise
+                        21 Days of Fasting, Declaration, Worship and Praise
                     </div>
                     <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 uppercase tracking-tight">
                         Declare God&apos;s Word <span className="text-orange-200">Over Your Life</span>

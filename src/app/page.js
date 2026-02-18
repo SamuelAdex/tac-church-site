@@ -23,8 +23,8 @@ export default function Home() {
       <Services />
       <MonthlyEvents />
       <Events />
-      <Branches />
-      <Declaration />
+      {/* <Branches /> */}
+      {/* <Declaration /> */}
       <Quote />
       <Testimonial />
       <Training />
