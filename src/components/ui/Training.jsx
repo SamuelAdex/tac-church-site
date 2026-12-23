@@ -1,155 +1,88 @@
 "use client";
 
-import React, { useRef, useState } from 'react'
-import Button from '../elements/Button';
-import { GoArrowLeft, GoArrowRight } from "react-icons/go";
-import { Swiper, SwiperSlide, useSwiper, useSwiperSlide } from 'swiper/react';
+import Image from "next/image";
+import Link from "next/link";
+import { useRef } from "react";
+import Reveal from "../elements/Reveal";
+import SectionHead from "../elements/SectionHead";
+import { church, trainings } from "@/utils/site";
 
-import 'swiper/css';
-import 'swiper/css/pagination';
-// import required modules
-import { Pagination } from 'swiper/modules';
-import Image from 'next/image';
-import { featureData } from '@/utils/data';
-import Link from 'next/link';
-
-const Training = () => {
-    const swiper = useSwiper();
-    const swiperSlide = useSwiperSlide();
-    const swiperRef = useRef();
-    const swiper1Ref = useRef();
-    const [activeIndex, setActiveIndex] = useState(0);
-
-
-    return (
-        <div className='bg-black md:h-[1053px] h-[637.89px] grid relative overflow-hidden md:px-10 px-5 md:py-16 py-8 place-items-center'>
-            <div className='w-full flex md:flex-row flex-col md:items-center overflow-hidden'>
-                <div className='space-y-6 flex-[3] 2xl:relative 2xl:left-[250px]'>
-                    <div style={{ fontFamily: "GeneralSansBold" }} className='uppercase 2xl:text-[64px] md:text-[48px] text-white text-[32px] text-left md:leading-[60px] md:w-[500px] w-[307px] leading-[34px]'>Acquiring Ministerial Knowledge</div>
-                    <div className='md:flex hidden items-center gap-4'>
-                        <Button
-                            onBtnClick={() => swiperRef.current.slidePrev()}
-                            type={'outline'}
-                            btnStyle={`border-white hover:text-black text-white hover:bg-white border-[1px] active:bg-white md:p-[1.1rem] p-[0.8rem] rounded-full`}
-                            iconName={<GoArrowLeft fontSize={'25px'} />}
-                        />
-                        <Button
-                            onBtnClick={() => {
-                                swiperRef.current.slideNext()
-                                // alert("Normal Level")
-                                console.log(swiperRef.current)
-                            }}
-                            type={'outline'}
-                            btnStyle={`border-white hover:text-black text-white hover:bg-white active:bg-white border-[1px] md:p-[1.1rem] p-[0.8rem] rounded-full`}
-                            iconName={<GoArrowRight fontSize={'25px'} />}
-                        />
-                    </div>
-                </div>
-
-                <div className='flex-[2] 2xl:w-[71%] custom-range:w-[85%] custom-range:right-[-600px] w-[105%] 2xl:right-[-350px] md:right-[-570px] absolute overflow-hidden md:flex hidden'>
-                    <Swiper
-                        slidesPerView={2}
-                        spaceBetween={5}
-                        // pagination={{
-                        // clickable: true,
-                        // }}
-                        // modules={[Pagination]}
-                        // centeredSlides={true}
-                        // loop={true}
-                        onSwiper={(swiper) => {
-                            swiperRef.current = swiper;
-                        }}
-                        className="mySwiper"
-                        autoplay={true}
-                    // onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-                    >
-                        {featureData.map((feature, index) => (
-                            <SwiperSlide key={index}>
-                                <div className='relative overflow-hidden w-[439px] h-[604px] bg-[rgba(255,255,255,0.09)] rounded-[30px]'>
-                                    <div className='p-8 space-y-4'>
-                                        <div className='text-white md:leading-[38px] md:text-[36px] text-[18px] semibold'>{feature.title}</div>
-                                        <p className='text-white md:text-[16px] text-[12px] font-[500]'>{feature.desc}</p>
-                                        <Link href={feature.link} className='text-white md:text-[16px] underline text-[12px] font-[500]'>Apply Now</Link>
-                                    </div>
-                                    <div className='absolute bottom-0 w-full'>
-                                        <Image src={feature.img} alt='' width={feature.width} height={feature.height} className='w-full h-full object-cover' />
-                                        <div className="absolute bottom-0 left-0 w-full h-[55%] bg-gradient-to-t from-black via-black/70 to-transparent pointer-events-none" />
-                                    </div>
-                                </div>
-                            </SwiperSlide>
-                        ))}
-                        <SwiperSlide>
-                            <div className="w-[439px] h-[360px]"></div>
-                        </SwiperSlide>
-                    </Swiper>
-                </div>
-
-
-                <div className='flex-[2] 2xl:w-[71%] w-[255%] overflow-hidden md:hidden flex mt-6 mb-2'>
-                    <Swiper
-                        slidesPerView={3}
-                        spaceBetween={80}
-                        // pagination={{
-                        // clickable: true,
-                        // }}
-                        // modules={[Pagination]}
-                        // centeredSlides={true}
-                        // loop={true}
-                        onSwiper={(swiper) => {
-                            swiper1Ref.current = swiper;
-                        }}
-                        className="mySwiper"
-                        autoplay={true}
-                    >
-                        {featureData.map((feature, index) => (
-                            <SwiperSlide key={index}>
-                                <div className='relative overflow-hidden w-[286.51px] h-[394.19px] bg-[rgba(255,255,255,0.09)] rounded-[19.58px]'>
-                                    <div className='p-8 space-y-2'>
-                                        <div className='text-white md:leading-[38px] text-[23.49px] leading-[24px] semibold'>{feature.title}</div>
-                                        <p className='text-white text-[10px] font-[500]'>{feature.desc}</p>
-                                        <Link href={feature.link} className='text-white md:text-[16px] underline text-[12px] font-[500]'>Apply Now</Link>
-                                    </div>
-                                    <div className='absolute bottom-0 w-full'>
-                                        <Image src={feature.img} alt='' width={feature.width} height={feature.height} className='w-full h-full object-cover' />
-                                        <div className="absolute bottom-0 left-0 w-full h-[55%] bg-gradient-to-t from-black via-black/70 to-transparent pointer-events-none" />
-                                    </div>
-                                </div>
-                            </SwiperSlide>
-                        ))}
-                        <SwiperSlide>
-                            <div className="w-[286.51px] h-[360px]"></div>
-                        </SwiperSlide>
-                        <SwiperSlide>
-                            <div className="w-[286.51px] h-[360px]"></div>
-                        </SwiperSlide>
-                    </Swiper>
-                </div>
-
-                {/* <SwiperSlide>
-                <Image src={'https://res.cloudinary.com/dzvqoypcs/image/upload/f_auto/q_auto/v1731588315/feature1_w0vffm.svg'} alt='' width={439} height={604} className='rounded-[20px] w-[439px] h-[604px]' />
-            </SwiperSlide> */}
-
-                <div className='md:hidden mt-3 justify-end flex items-center gap-4'>
-                    <Button
-                        onBtnClick={() => swiper1Ref.current.slidePrev()}
-                        type={'outline'}
-                        btnStyle={`border-white hover:text-black text-white hover:bg-white border-[1px] active:bg-white md:p-[1.1rem] p-[0.8rem] rounded-full`}
-                        iconName={<GoArrowLeft fontSize={'25px'} />}
-                    />
-                    <Button
-                        onBtnClick={() => {
-                            swiper1Ref.current.slideNext()
-                            // alert("Normal Level")
-                            console.log(swiper1Ref.current)
-                        }}
-                        type={'outline'}
-                        btnStyle={`border-white hover:text-black text-white hover:bg-white active:bg-white border-[1px] md:p-[1.1rem] p-[0.8rem] rounded-full`}
-                        iconName={<GoArrowRight fontSize={'25px'} />}
-                    />
-                </div>
-            </div>
-        </div>
-    )
+function Arrow({ dir, onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={dir === "prev" ? "Previous" : "Next"}
+      className="grid h-12 w-12 place-items-center rounded-full border border-ink/25 transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-paper"
+    >
+      <span aria-hidden="true">{dir === "prev" ? "←" : "→"}</span>
+    </button>
+  );
 }
 
-export default Training;
+export default function Training() {
+  const rail = useRef(null);
+
+  const scrollBy = (dir) => {
+    const el = rail.current;
+    if (!el) return;
+    const card = el.querySelector("li");
+    const step = card ? card.getBoundingClientRect().width + 24 : el.clientWidth * 0.8;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
+  };
+
+  return (
+    <section id="school" className="overflow-hidden bg-bone py-24 md:py-36">
+      <div className="shell flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+        <SectionHead
+          index="07"
+          label="Equipping"
+          title="Grow in the house."
+          intro="Classes for every stage — from your first steps in faith to serving on the altar, behind the camera or with the choir."
+        />
+        <div className="flex gap-3">
+          <Arrow dir="prev" onClick={() => scrollBy(-1)} />
+          <Arrow dir="next" onClick={() => scrollBy(1)} />
+        </div>
+      </div>
+
+      <ul
+        ref={rail}
+        className="rail mt-14 flex gap-6 overflow-x-auto pb-2"
+        style={{ paddingInline: "var(--rail-pad)", scrollPaddingInline: "var(--rail-pad)" }}
+      >
+        {trainings.map((t, i) => (
+          <Reveal as="li" key={t.title} delay={i * 80} className="w-[80vw] shrink-0 sm:w-[22rem] lg:w-[26rem]">
+            <article className="group flex h-full flex-col">
+              <div className="relative aspect-[4/5] overflow-hidden bg-bone-deep">
+                <Image
+                  src={t.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 26rem, 80vw"
+                  className="photo-grade object-cover transition-transform duration-[1.4s] ease-out-expo group-hover:scale-[1.04]"
+                />
+                <span className="eyebrow tabular absolute left-5 top-5 bg-paper px-2 py-1 text-ink">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <h3 className="mt-6 font-serif text-[1.75rem] leading-tight">{t.title}</h3>
+              <p className="mt-2 leading-relaxed text-stone">{t.text}</p>
+              <div className="mt-auto pt-5">
+                {t.href ? (
+                  <Link href={t.href} className="link-rule text-ember">
+                    {t.cta} <span aria-hidden="true">→</span>
+                  </Link>
+                ) : (
+                  <Link href={church.whatsapp} target="_blank" rel="noopener noreferrer" className="link-rule">
+                    Ask about the next class <span aria-hidden="true">↗</span>
+                  </Link>
+                )}
+              </div>
+            </article>
+          </Reveal>
+        ))}
+      </ul>
+    </section>
+  );
+}

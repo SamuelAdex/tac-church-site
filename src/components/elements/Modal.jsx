@@ -1,45 +1,53 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
-const Modal = ({ children, style, isOpen, onCloseModal }) => {
-  const modalRef = useRef();
+/**
+ * Accessible modal: closes on Escape, backdrop click, or the close button.
+ * `label` is read by screen readers as the dialog's name.
+ */
+const Modal = ({ children, isOpen, onCloseModal, label = "Dialog", panelClassName = "" }) => {
+  const panelRef = useRef(null);
 
-  
   useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (modalRef.current && !modalRef.current.contains(e.target)) {
-        onCloseModal();
-      }
-    };
-    if (isOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    } else {
-      document.removeEventListener("mousedown", handleClickOutside);
-    }
-
+    if (!isOpen) return;
+    const onKey = (e) => e.key === "Escape" && onCloseModal();
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    panelRef.current?.focus();
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
     };
   }, [isOpen, onCloseModal]);
 
+  if (!isOpen) return null;
+
   return (
-    <>
-      {isOpen && (
-        <div
-          className={`${style} w-full fixed left-0 md:top-[-32px] z-50 h-[100vh] bg-black bg-opacity-[10%] backdrop-blur-md ${
-            isOpen ? "grid" : "hidden"
-          } place-items-center text-opacity-[100%]`}
+    <div
+      className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-ink/70 p-4 backdrop-blur-sm"
+      onMouseDown={(e) => e.target === e.currentTarget && onCloseModal()}
+    >
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={label}
+        tabIndex={-1}
+        className={`fade-up relative w-full max-w-xl outline-none ${panelClassName}`}
+      >
+        <button
+          type="button"
+          onClick={onCloseModal}
+          aria-label="Close"
+          className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full text-2xl leading-none opacity-70 transition-opacity hover:opacity-100"
         >
-          <div
-            className="grid place-items-center md:w-1/2 relative"
-            ref={modalRef}
-          >
-            {children}
-          </div>
-        </div>
-      )}
-    </>
+          ×
+        </button>
+        {children}
+      </div>
+    </div>
   );
 };
 

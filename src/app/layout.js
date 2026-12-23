@@ -1,80 +1,77 @@
 import "./globals.css";
 import ToastProvider from "@/components/global/Toast";
-import { FacebookPixelEvents } from "@/app/lib/pixels-event";
-import { Suspense } from "react";
-import Script from "next/script";
+import { Fraunces } from "next/font/google";
+import localFont from "next/font/local";
 
-const GTM_ID = process.env.GTM_ID;
+const serif = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz", "SOFT"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const sans = localFont({
+  src: [
+    { path: "../public/assets/fonts/GeneralSans-Regular.otf", weight: "400", style: "normal" },
+    { path: "../public/assets/fonts/GeneralSans-Semibold.otf", weight: "600", style: "normal" },
+    { path: "../public/assets/fonts/GeneralSans-Bold.otf", weight: "700", style: "normal" },
+  ],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const SITE_URL = "https://thearenaofchampions.org";
+const TITLE = "The Arena of Champions — Raising Champions for Global Impact";
+const DESCRIPTION =
+  "The Arena of Champions is a church in Owerri, Imo State. Five Sunday services, yearly conferences, and a School of Ministry — pointing people to the life of a champion.";
+const LOGO = "https://res.cloudinary.com/samueladexcloudinary/image/upload/v1739623614/ch_logo_cg7qlr.png";
+const OG_IMAGE =
+  "https://res.cloudinary.com/samueladexcloudinary/image/upload/c_crop,g_north,h_0.82/c_fill,w_1200,h_630,g_auto/f_jpg,q_auto/v1748796526/FB_IMG_1748600889597_e1zmtu.jpg";
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#14110F",
+};
 
 export const metadata = {
-  title: "TAC - POINTING PEOPLE TO THE LIFE OF A CHAMPION",
-  description: "The Church with the difference, raising Champions for Global Impact.",
-  metadataBase: new URL("https://thearenaofchampions.org"),
-  keywords: ["worship", "praise", "lyric", "lyric concert", "young minister"],
-  viewport: 'width=device-width, initial-scale=1, maximum-scale=1',
-  icons: {
-    icon: 'https://res.cloudinary.com/samueladexcloudinary/image/upload/v1739623614/ch_logo_cg7qlr.png',
-    shortcut: 'https://res.cloudinary.com/samueladexcloudinary/image/upload/v1739623614/ch_logo_cg7qlr.png',
-    apple: 'https://res.cloudinary.com/samueladexcloudinary/image/upload/v1739623614/ch_logo_cg7qlr.png',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: TITLE,
+    template: "%s — The Arena of Champions",
   },
-  applicationName: "TAC",
-  authors: [
-    {
-      name: "The Church with the difference, raising Champions for Global Impact.",
-      url: "https://res.cloudinary.com/samueladexcloudinary/image/upload/v1739623614/ch_logo_cg7qlr.png",
-    },
-  ],
-  referrer: "origin",
-  creator: "@tac",
-  publisher: "TAC",
+  description: DESCRIPTION,
+  keywords: ["The Arena of Champions", "TAC", "church in Owerri", "Bishop Moses Anozie", "Lyrics Amplified", "His Glory Conference", "School of Ministry"],
+  applicationName: "The Arena of Champions",
+  icons: { icon: LOGO, shortcut: LOGO, apple: LOGO },
+  alternates: { canonical: SITE_URL },
   robots: { index: true, follow: true },
-  alternates: { canonical: "https://thearenaofchampions.org" },
-  manifest: "/manifest.json",
   openGraph: {
     type: "website",
-    url: "https://thearenaofchampions.org",
-    title: "The Arena Of Champions",
-    description: "The Church with the difference, raising Champions for Global Impact.",
-    siteName: "TAC",
-    // images: [
-    //   {
-    //     url: ogImage.src,
-    //     width: ogImage.width,
-    //     height: ogImage.height,
-    //   },
-    //   {
-    //     url: ogImage.src,
-    //     width: 400,
-    //     height: 400,
-    //   },
-    // ],
+    url: SITE_URL,
+    siteName: "The Arena of Champions",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Worship at The Arena of Champions" }],
   },
   twitter: {
     card: "summary_large_image",
-    site: "@tac",
-    creator: "@mosesanozie",
-    images: "https://res.cloudinary.com/samueladexcloudinary/image/upload/v1728551804/opengraph-image_ms9cro.png",
-    description: "Be the first to join the Blockroll V2 waitlist.",
-    title: "Blockroll",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
   },
   verification: {
     google: "3JNdBVvDvV8TFk5ch5DmkjQtnCq47s23wziCXCIHwHs",
   },
-  abstract:
-    "The Church with the difference, raising Champions for Global Impact.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body
-        className={`antialiased  bg-[#f2f2f2] relative`}
-      >
+    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+      <body className="relative antialiased">
         <ToastProvider />
         {children}
-        {/* <Suspense fallback={null}>
-          <FacebookPixelEvents />
-        </Suspense> */}
       </body>
     </html>
   );

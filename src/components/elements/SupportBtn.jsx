@@ -1,83 +1,105 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { toast } from 'react-toastify';
-import dynamic from 'next/dynamic';
-import { AccountCard } from './AccountCard';
+import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
+import { AccountCard } from "./AccountCard";
 
-// Dynamically import PaystackButton with ssr option set to false
-const PaystackButton = dynamic(
-    () => import('react-paystack').then((mod) => mod.PaystackButton),
-    { ssr: false }
-);
+// Paystack touches `window`, so it is only loaded in the browser.
+const PaystackButton = dynamic(() => import("react-paystack").then((mod) => mod.PaystackButton), { ssr: false });
+
+const ACCOUNTS = [
+  { label: "Dollar account", number: "0895422175", bank: "NUBAN: Dollar Acc." },
+  { label: "Pounds sterling", number: "0895422182", bank: "NUBAN: Pounds Sterling" },
+  { label: "Euro account", number: "0895422199", bank: "NUBAN: EURO" },
+  { label: "Partnership", number: "0913759153", bank: "NUBAN: Partnership" },
+  { label: "Church building project", number: "0913759146", bank: "NUBAN: Church Building Project" },
+];
 
 const SupportUsButton = ({ setIsPaymentModal }) => {
-    const publicKey = process.env.NEXT_PUBLIC_PAYSTACK_KEY;
-    const [amount, setAmount] = useState(""); // Amount in kobo (10000 kobo = 100 NGN)
-    const [email, setEmail] = useState('');
-    const [isClient, setIsClient] = useState(false);
-    const [tab, setTab] = useState(0);
+  const publicKey = process.env.NEXT_PUBLIC_PAYSTACK_KEY;
+  const [amount, setAmount] = useState("");
+  const [email, setEmail] = useState("");
+  const [isClient, setIsClient] = useState(false);
+  const [tab, setTab] = useState(0);
 
-    useEffect(() => {
-        setIsClient(true);
-    }, []);
+  useEffect(() => setIsClient(true), []);
 
-    const componentProps = {
-        email,
-        amount: amount * 100, // Convert to kobo
-        reference: new Date().getTime().toString(),
-        currency: 'NGN',
-        publicKey,
-        text: 'Support Us',
-        onSuccess: () => {
-            toast("Thanks for the support!")
-            setIsPaymentModal(false);
-            if (typeof window !== 'undefined') {
-                window.location = "#contact";
-            }
-        },
-        onClose: () => alert("Payment closed."),
-    };
+  const naira = Number(amount);
+  const valid = /\S+@\S+\.\S+/.test(email) && naira > 0;
 
-    return (
-        <div className="flex flex-col gap-4 bg-black md:w-[600px] w-full p-6 rounded-lg">
-            <div className='flex items-center gap-5 font-[600] md:text-[16px] text-[12px]'>
-                <span className={`${tab == 0 ? 'text-white border-b-[2px] border-orange-200' : 'text-gray-400'} pb-2 cursor-pointer`} onClick={() => setTab(0)}>For Support</span>
-                <span className={`${tab == 1 ? 'text-white border-b-[2px] border-orange-200' : 'text-gray-400'} pb-2 cursor-pointer`} onClick={() => setTab(1)}>Foreign</span>
-            </div>
-            {tab == 0 ? (
-                <>
-                    <div className="mt-4">
-                        <div className='text-white font-[600] text-[24px]'>Welcome to Our Support Form</div>
-                        <p className='text-gray-400 text-[14px] font-[500]'>Please fill in the below form to send us your Support.</p>
-                    </div>
-                    <input
-                        type="email"
-                        placeholder="Enter your email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="border p-2 rounded-md w-full focus:outline-none bg-transparent text-white"
-                    />
-                    <input
-                        type="text"
-                        placeholder="Enter desired amount (in NGN)"
-                        value={amount}
-                        onChange={(e) => setAmount(e.target.value)}
-                        className="border p-2 rounded-md w-full focus:outline-none bg-transparent text-white"
-                    />
-                    {isClient && <PaystackButton {...componentProps} className="p-3 bg-orange-200 font-[500] text-black" />}
-                </>
-            ) : (
-                <div className='space-y-2 overflow-auto h-[400px]'>
-                    <AccountCard accountName={"THE ARENA OF CHAMPIONS"} accountNumber={"0895422175"} bankName={"NUBAN: Dollar Acc."} />
-                    <AccountCard accountName={"THE ARENA OF CHAMPIONS"} accountNumber={"0895422182"} bankName={"NUBAN: Pounds Sterling"} />
-                    <AccountCard accountName={"THE ARENA OF CHAMPIONS"} accountNumber={"0895422199"} bankName={"NUBAN: EURO"} />
-                    <AccountCard accountName={"THE ARENA OF CHAMPIONS"} accountNumber={"0913759153"} bankName={"NUBAN: Partnership"} />
-                    <AccountCard accountName={"THE ARENA OF CHAMPIONS"} accountNumber={"0913759146"} bankName={"NUBAN: Church Buidling Project"} />
-                </div>
-            )}
+  const componentProps = {
+    email,
+    amount: Math.round(naira * 100), // kobo
+    reference: `${Date.now()}`,
+    currency: "NGN",
+    publicKey,
+    text: "Give securely with Paystack",
+    onSuccess: () => {
+      toast("Thank you for giving. God bless you.");
+      setIsPaymentModal(false);
+    },
+    onClose: () => {},
+  };
+
+  const tabs = ["Give in Naira", "Bank transfer"];
+
+  return (
+    <div className="p-7 md:p-10">
+      <p className="eyebrow text-ember">Give</p>
+      <h3 className="mt-3 font-serif text-display-sm font-light">Thank you for sowing.</h3>
+
+      <div className="mt-8 flex gap-6 border-b border-ink/15" role="tablist">
+        {tabs.map((t, i) => (
+          <button
+            key={t}
+            type="button"
+            role="tab"
+            aria-selected={tab === i}
+            onClick={() => setTab(i)}
+            className={`-mb-px border-b-2 pb-3 text-sm font-semibold transition-colors ${
+              tab === i ? "border-ember text-ink" : "border-transparent text-stone hover:text-ink"
+            }`}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+
+      {tab === 0 ? (
+        <div className="mt-8 space-y-7">
+          <label className="block">
+            <span className="eyebrow text-stone">Email</span>
+            <input type="email" className="field" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
+          </label>
+          <label className="block">
+            <span className="eyebrow text-stone">Amount (₦)</span>
+            <input
+              inputMode="numeric"
+              className="field tabular"
+              placeholder="5,000"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value.replace(/[^\d.]/g, ""))}
+            />
+          </label>
+          {isClient && (
+            <PaystackButton
+              {...componentProps}
+              disabled={!valid}
+              className="btn-ink w-full disabled:cursor-not-allowed disabled:opacity-50"
+            />
+          )}
+          <p className="text-xs text-stone">Payments are processed securely by Paystack.</p>
         </div>
-    );
+      ) : (
+        <div className="mt-6 max-h-[22rem] divide-y divide-ink/10 overflow-y-auto">
+          {ACCOUNTS.map((a) => (
+            <AccountCard key={a.number} label={a.label} accountName="THE ARENA OF CHAMPIONS" accountNumber={a.number} bankName={a.bank} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
 };
 
 export default SupportUsButton;

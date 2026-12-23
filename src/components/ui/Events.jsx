@@ -1,46 +1,66 @@
-"use client";
+import Image from "next/image";
+import Reveal from "../elements/Reveal";
+import SectionHead from "../elements/SectionHead";
+import { cld, programmeArchive, programmes } from "@/utils/site";
 
-import { program_one, program_three, program_two } from '@/utils/data';
-import Image from 'next/image';
-import React from 'react'
-
-const Events = () => {
+function Ribbon({ items, reverse = false, duration }) {
+  // Items are rendered twice so the -50% translate loops seamlessly.
+  const loop = [...items, ...items];
   return (
-    <div className='overflow-hidden py-14' id='events'>
-        <div className='w-[90%] m-auto'>
-            <div className='md:text-[40px] text-[35px] bold text-center'>Our Yearly Events</div>
-            <p className='text-center m-auto md:w-[700px]'>{"Our yearly programs are events orchestrated to bring God's timely divine move within the year. We have programs such as Harvest of Miracles, Lyrics Amplified, His Glory Conference, and Choir Day Celebration, among others, as the Lord may direct."}</p>
-        </div>
-        <div className='slides flex items-center gap-3 mt-8'>
-            {program_one.map((_, i)=>(
-                <div key={i} style={{background: `linear-gradient(-180deg, rgba(0, 0, 0, 0.4) 60.31%, rgba(0, 0, 0, 0.9) 100%), url(${_.url})`, backgroundSize: 'cover'}} className='relative w-[400px] h-[300px] object-cover'>
-                    <div className='absolute h-[300px] bg-[rgba(0,0,0,0.15)] w-full grid place-items-center'>
-                        <div className='semibold md:w-[200px] md:leading-[18px] text-white text-center'>{_?.programName}</div>
-                    </div>
-                    {/* <Image src={'https://res.cloudinary.com/samueladexcloudinary/image/upload/v1739548970/WhatsApp_Image_2024-09-26_at_11.30.07_PM_2_zaq9me.jpg'} width={100} height={100} alt='' className='w-[300px] object-cover h-[200px]' /> */}
-                </div>
-            ))}
-        </div>
-        <div className='slides-1 flex items-center gap-3 mt-4'>
-            {program_two.map((_, i)=>(
-                <div style={{background: `linear-gradient(-180deg, rgba(0, 0, 0, 0.4) 60.31%, rgba(0, 0, 0, 0.9) 100%), url(${_.url})`, backgroundPosition: '20%', backgroundSize: 'cover'}} className='relative w-[400px] h-[300px] object-cover' key={i}>
-                    <div className='absolute h-[300px] bg-[rgba(0,0,0,0.15)] w-full grid place-items-center'>
-                        <div className='semibold md:w-[200px] md:leading-[18px] text-white text-center'>{_?.programName}</div>
-                    </div>
-                </div>
-            ))}
-        </div>
-        <div className='slides flex items-center gap-3 mt-4'>
-            {program_three.map((_, i)=>(
-                <div style={{background: `linear-gradient(-180deg, rgba(0, 0, 0, 0.4) 60.31%, rgba(0, 0, 0, 0.9) 100%), url(${_?.url})`, backgroundPosition: '20%', backgroundSize: 'cover'}} className='relative w-[400px] h-[300px] object-cover' key={i}>
-                    <div className='absolute h-[300px] bg-[rgba(0,0,0,0.15)] w-full grid place-items-center'>
-                        <div className='semibold md:w-[200px] md:leading-[18px] text-white text-center'>{_?.programName}</div>
-                    </div>
-                </div>
-            ))}
-        </div>
+    <div className="marquee-wrap overflow-hidden">
+      <ul
+        className="marquee gap-3 md:gap-4"
+        data-direction={reverse ? "reverse" : undefined}
+        style={{ "--marquee-duration": duration }}
+      >
+        {loop.map((item, i) => (
+          <li key={i} className="w-[17rem] shrink-0 md:w-[24rem]" aria-hidden={i >= items.length ? "true" : undefined}>
+            <div className="relative aspect-[5/3] overflow-hidden bg-bone-deep">
+              <Image
+                src={cld(item.src, { trim: 0.2, w: 900 })}
+                alt={i >= items.length ? "" : `${item.label} at The Arena of Champions`}
+                fill
+                sizes="(min-width: 768px) 24rem, 17rem"
+                className="photo-grade object-cover"
+              />
+            </div>
+            <p className="eyebrow mt-3 text-stone">{item.label}</p>
+          </li>
+        ))}
+      </ul>
     </div>
-  )
+  );
 }
 
-export default Events
+export default function Events() {
+  return (
+    <section id="events" className="overflow-hidden bg-paper py-24 md:py-36">
+      <div className="shell grid gap-10 lg:grid-cols-12 lg:items-end">
+        <SectionHead className="lg:col-span-7" index="06" label="Programmes" title="Our yearly programmes." />
+        <Reveal as="p" delay={160} className="text-lg leading-relaxed text-stone lg:col-span-4 lg:col-start-9">
+          Programmes orchestrated to bring God&rsquo;s timely move within the year, as the Lord may direct.
+        </Reveal>
+      </div>
+
+      <ol className="shell mt-14 grid border-t border-ink/15 sm:grid-cols-2 lg:grid-cols-4">
+        {programmes.map((p, i) => (
+          <Reveal
+            as="li"
+            key={p.name}
+            delay={i * 80}
+            className="border-b border-ink/15 py-7 sm:pr-8 lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0"
+          >
+            <span className="eyebrow tabular text-ember">{String(i + 1).padStart(2, "0")}</span>
+            <h3 className="mt-3 font-serif text-2xl">{p.name}</h3>
+            <p className="mt-2 text-[0.95rem] leading-relaxed text-stone">{p.text}</p>
+          </Reveal>
+        ))}
+      </ol>
+
+      <div className="mt-16 space-y-6 md:mt-24 md:space-y-8">
+        <Ribbon items={programmeArchive[0]} duration="80s" />
+        <Ribbon items={programmeArchive[1]} duration="95s" reverse />
+      </div>
+    </section>
+  );
+}

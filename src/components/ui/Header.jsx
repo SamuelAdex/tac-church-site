@@ -1,78 +1,125 @@
 "use client";
 
-import Image from 'next/image';
-import React, { useEffect, useState } from 'react';
-import logo from '@/public/assets/img/ch logo.png'
-import Link from 'next/link';
-import Button from '../elements/Button';
-import {MdClose, MdMenu} from 'react-icons/md';
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { church, logos } from "@/utils/site";
 
-const Header = () => {
-    const [bgColor, setBgColor] = useState(false);
+const NAV = [
+  { href: "/#about", label: "About" },
+  { href: "/#visit", label: "Services" },
+  { href: "/#events", label: "Events" },
+  { href: "/school-of-ministry", label: "School of Ministry" },
+  { href: "/#give", label: "Give" },
+];
 
-    const [isNav, setIsNav] = useState(false)
-
-  const changebgColor = ()=>{
-    if(window.scrollY >= 60){
-        setBgColor(true)
-    }else{
-        setBgColor(false)
-    }
-  }
-
+export default function Header() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    changebgColor()
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-    window.addEventListener('scroll', changebgColor)
-  }, [])
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
+  const solid = scrolled && !open;
 
   return (
-    <div className={`fixed top-0 w-full p-2 z-20 ${bgColor ? 'backdrop-blur-md bg-[rgba(25,24,24,0.53)]' : ''}`}>
-        <div className='flex md:w-[90%] m-auto w-full items-center justify-between'>
-            <Link href={'/'} className=''>
-                <Image src={logo} alt="" className='w-[64px] h-[64px]' />
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-[background-color,color,box-shadow] duration-500 ${
+        solid ? "bg-bone/90 text-ink shadow-[0_1px_0_rgba(20,17,15,0.08)] backdrop-blur-md" : "bg-transparent text-paper"
+      }`}
+    >
+      <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
+        <Link href="/" className="relative z-50 flex items-center gap-3" aria-label={`${church.name} — home`}>
+          <Image
+            src={solid ? logos.dark : logos.light}
+            alt=""
+            width={44}
+            height={44}
+            className="h-10 w-10 object-contain"
+            priority
+          />
+          <span className={`hidden leading-none sm:block ${open ? "text-paper" : ""}`}>
+            <span className="block font-serif text-[1.05rem] tracking-tight">The Arena of Champions</span>
+            <span className="eyebrow mt-1 block !text-[0.6rem] opacity-60">Home of Champions</span>
+          </span>
+        </Link>
+
+        <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
+          {NAV.map((item) => (
+            <Link key={item.href} href={item.href} className="text-[0.8rem] font-medium tracking-wide opacity-80 transition-opacity hover:opacity-100">
+              {item.label}
             </Link>
-            <div className='md:flex hidden items-center gap-[30px] justify-between'>
-                <div className='flex md:text-[14px] uppercase text-white font-[600] items-center gap-[60px] justify-between'>
-                    <Link href={"/#about"}>About</Link>
-                    <Link href={"/#events"}>Events</Link>
-                    <Link href={"/school-of-ministry"}>Ministry School</Link>
-                    {/* <Link href={"/#contact"}>Location</Link> */}
-                </div>
+          ))}
+          <Link href="/#prayer" className={solid ? "btn-ink !py-2.5" : "btn-peach !py-2.5"}>
+            Prayer request
+          </Link>
+        </nav>
 
-                <Link href="#contact" className=''>
-                    <Button
-                        text={"PRAYER REQUEST"}
-                        btnStyle={"p-3 rounded-full bg-orange-200 w-[200px] text-black semibold"}
-                    />
-                </Link>
-            </div>
-            <MdMenu onClick={()=> setIsNav(!isNav)} className='md:hidden flex text-white text-4xl cursor-pointer' />
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="relative z-50 -mr-2 flex h-11 w-11 items-center justify-center lg:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+        >
+          <span className="relative block h-3 w-6">
+            <span
+              className={`absolute left-0 h-px w-6 bg-current transition-transform duration-500 ease-out-expo ${
+                open ? "top-1.5 rotate-45 text-paper" : "top-0"
+              }`}
+            />
+            <span
+              className={`absolute left-0 h-px w-6 bg-current transition-transform duration-500 ease-out-expo ${
+                open ? "top-1.5 -rotate-45 text-paper" : "top-3"
+              }`}
+            />
+          </span>
+        </button>
+      </div>
+
+      {/* Mobile menu */}
+      <div
+        id="mobile-menu"
+        className={`grain fixed inset-0 z-40 flex flex-col bg-ink text-paper transition-[opacity,visibility] duration-500 lg:hidden ${
+          open ? "visible opacity-100" : "invisible opacity-0"
+        }`}
+      >
+        <nav className="shell relative z-10 mt-28 flex flex-col" aria-label="Mobile">
+          {[...NAV, { href: "/#prayer", label: "Prayer request" }].map((item, i) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className={`flex items-baseline gap-5 border-b border-paper/10 py-4 font-serif text-[2.1rem] font-light leading-none transition-[opacity,transform] duration-700 ease-out-expo ${
+                open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+              }`}
+              style={{ transitionDelay: open ? `${120 + i * 50}ms` : "0ms" }}
+            >
+              <span className="eyebrow tabular text-peach">{String(i + 1).padStart(2, "0")}</span>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="shell relative z-10 mt-auto pb-10 text-sm text-paper/60">
+          <p>{church.address.line1}</p>
+          <p>{church.address.line2}</p>
         </div>
-        {isNav && <div className='w-[300px] slide-left bg-white h-[100dvh] absolute right-0 top-0'>
-            <div className='flex justify-end p-3'>
-                <MdClose onClick={()=> setIsNav(!isNav)} className='text-3xl cursor-pointer' />
-            </div>
-            <div className='flex flex-col p-8 gap-8'>
-                <div className='text-[14px] regular uppercase text-black font-[600] flex flex-col gap-6'>
-                    <Link href={"/#about"}>About</Link>
-                    <Link href={"/#events"}>Events</Link>
-                    <Link href={"/school-of-ministry"}>Ministry School</Link>
-                    {/* <Link href={"/#contact"}>Location</Link> */}
-                </div>
-
-                <Link href="#contact" className=''>
-                    <Button
-                        text={"PRAYER REQUEST"}
-                        btnStyle={"p-3 rounded-full bg-orange-200 w-[200px] text-black semibold"}
-                    />
-                </Link>
-            </div>
-        </div>}
-    </div>
-  )
+      </div>
+    </header>
+  );
 }
-
-export default Header

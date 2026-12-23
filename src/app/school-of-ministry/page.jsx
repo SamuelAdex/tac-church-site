@@ -1,43 +1,55 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import dynamic from 'next/dynamic';
-import Header from '@/components/ui/Header';
-import Footer from '@/components/ui/Footer';
+import dynamic from "next/dynamic";
+import Image from "next/image";
+import Header from "@/components/ui/Header";
+import Footer from "@/components/ui/Footer";
+import { photos } from "@/utils/site";
 
-// Dynamically import the form with SSR disabled to prevent 'window is not defined' 
-// of Paystack or other browser-only logic during initial render.
-const ApplicationForm = dynamic(() => import('./ApplicationForm'), { 
-    ssr: false,
-    loading: () => (
-        <div className="flex justify-center items-center p-20">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange-400"></div>
-        </div>
-    )
+// The form uses Paystack and other browser-only APIs, so it renders on the client only.
+const ApplicationForm = dynamic(() => import("./ApplicationForm"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex items-center justify-center p-20">
+      <span className="h-10 w-10 animate-spin rounded-full border-2 border-ember border-t-transparent" />
+    </div>
+  ),
 });
 
-const SchoolOfMinistry = () => {
-    return (
-        <div className="min-h-screen bg-[#f2f2f2] flex flex-col">
-            <Header />
-            
-            {/* Hero Section */}
-            <div className="bg-black text-white py-20 px-5 text-center bg-cover bg-center relative" style={{ backgroundImage: 'linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url("https://images.unsplash.com/photo-1529070538774-1843cb3265df?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80")' }}>
-                <div className="max-w-4xl mx-auto space-y-4">
-                    <h1 className="text-4xl md:text-6xl font-bold uppercase" style={{ fontFamily: 'GeneralSansBold' }}>School of Ministry</h1>
-                    <p className="text-lg md:text-xl text-orange-200 uppercase tracking-widest font-medium">Equipping Champions for Global Impact</p>
-                    <div className="w-24 h-1 bg-orange-400 mx-auto rounded-full"></div>
-                </div>
-            </div>
+export default function SchoolOfMinistry() {
+  return (
+    <div className="flex min-h-screen flex-col bg-bone">
+      <Header />
 
-            {/* Form Section - Loaded on Client Only */}
-            <div className="flex-grow">
-                <ApplicationForm />
-            </div>
-
-            <Footer />
+      <section className="grain relative overflow-hidden bg-ink text-paper">
+        <div className="absolute inset-0">
+          <Image
+            src={photos.graduation}
+            alt="Graduates of the School of Ministry receiving their certificates"
+            fill
+            priority
+            sizes="100vw"
+            className="hero-media photo-grade object-cover object-[50%_30%]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/40" />
         </div>
-    );
-};
+        <div className="shell relative z-10 pb-16 pt-40 md:pb-24 md:pt-52">
+          <p className="fade-up eyebrow text-peach">The Arena of Champions</p>
+          <h1 className="fade-up mt-5 max-w-[14ch] font-serif text-display-xl font-light" style={{ "--delay": "120ms" }}>
+            School of <em className="font-normal text-peach">Ministry.</em>
+          </h1>
+          <p className="fade-up mt-6 max-w-md text-lg leading-relaxed text-paper/75" style={{ "--delay": "240ms" }}>
+            Equipping champions for global impact — grounding in the Word, ministry and leadership for those called to
+            serve.
+          </p>
+        </div>
+      </section>
 
-export default SchoolOfMinistry;
+      <main className="flex-grow">
+        <ApplicationForm />
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
