@@ -14,7 +14,7 @@ export default function Visit() {
               label="This Sunday"
               title={
                 <>
-                  Five services. <span className="accent text-flame">One family.</span>
+                  Five services. <span className="accent text-lemon">One family.</span>
                 </>
               }
               intro="Five impartation services every Sunday, so church fits your morning — not the other way round. Each one is about an hour and ten minutes."
@@ -31,7 +31,7 @@ export default function Visit() {
               </div>
               <div>
                 <p className="eyebrow text-paper/45">Questions</p>
-                <Link href={church.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-2 block leading-relaxed text-paper/85 hover:text-flame">
+                <Link href={church.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-2 block leading-relaxed text-paper/85 hover:text-lemon">
                   WhatsApp
                   <br />
                   {church.phone}
@@ -39,7 +39,7 @@ export default function Visit() {
               </div>
             </Reveal>
             <Reveal delay={260} className="mt-8">
-              <Link href={church.address.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-flame">
+              <Link href={church.address.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-lemon">
                 Get directions <span aria-hidden="true">↗</span>
               </Link>
             </Reveal>
@@ -55,13 +55,13 @@ export default function Visit() {
                 delay={i * 70}
                 className="group grid grid-cols-[auto_1fr] items-center gap-x-6 border-b border-paper/15 py-5 transition-colors duration-300 hover:bg-paper/[0.03] md:grid-cols-[13rem_1fr] md:py-7"
               >
-                <p className="display text-[3.4rem] leading-none tabular transition-colors duration-300 group-hover:text-flame md:text-[5rem]">
+                <p className="display text-[3.4rem] leading-none tabular transition-colors duration-300 group-hover:text-lemon md:text-[5rem]">
                   {s.time}
                   <span className="ml-2 align-top font-sans text-xs font-semibold tracking-[0.18em] text-paper/50">{s.period}</span>
                 </p>
                 <div>
                   <p className="flex items-center gap-3 font-semibold">
-                    <span className="eyebrow tabular text-flame">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="eyebrow tabular text-lemon">{String(i + 1).padStart(2, "0")}</span>
                     {s.name}
                   </p>
                   {s.note && <p className="mt-1.5 max-w-xs text-[0.92rem] leading-relaxed text-paper/60">{s.note}</p>}
@@ -72,7 +72,7 @@ export default function Visit() {
 
           <Reveal className="mt-10 flex flex-col gap-4 border border-paper/15 p-7 md:flex-row md:items-center md:gap-10 md:p-9">
             <div className="shrink-0">
-              <p className="eyebrow text-flame">Unified services</p>
+              <p className="eyebrow text-lemon">Unified services</p>
               <p className="display mt-2 text-[2.4rem] leading-none tabular">{unifiedServices.times.join(" & ")}</p>
             </div>
             <p className="text-[0.95rem] leading-relaxed text-paper/65">{unifiedServices.note}</p>

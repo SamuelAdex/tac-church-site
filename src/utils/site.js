@@ -41,10 +41,6 @@ export const church = {
   },
 };
 
-export const logos = {
-  light: `${CLD}/image/upload/v1739623614/ch_logo_cg7qlr.png`, // white mark, for dark backgrounds
-  dark: `${CLD}/image/upload/v1739623613/ch_logo_1_hfktmh.png`, // black mark, for light backgrounds
-};
 
 export const photos = {
   hero: cld("v1748796526/FB_IMG_1748600889597_e1zmtu.jpg", { trim: 0.2, w: 2400 }),

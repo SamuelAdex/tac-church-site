@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { church, logos } from "@/utils/site";
+import { church } from "@/utils/site";
+import logoHorizontal from "@/public/assets/logo/horizontal-white.png";
 
 const NAV = [
   { href: "/#about", label: "About" },
@@ -44,18 +45,7 @@ export default function Header() {
     >
       <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
         <Link href="/" className="relative z-50 flex items-center gap-3" aria-label={`${church.name} — home`}>
-          <Image
-            src={logos.light}
-            alt=""
-            width={44}
-            height={44}
-            className="h-10 w-10 object-contain"
-            priority
-          />
-          <span className={`hidden leading-none sm:block ${open ? "text-paper" : ""}`}>
-            <span className="display block text-[1.15rem] leading-[0.9]">The Arena</span>
-            <span className="display block text-[1.15rem] leading-[0.9] text-flame">of Champions</span>
-          </span>
+          <Image src={logoHorizontal} alt="" className="h-9 w-auto md:h-10" sizes="180px" priority />
         </Link>
 
         <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
@@ -64,7 +54,7 @@ export default function Header() {
               {item.label}
             </Link>
           ))}
-          <Link href="/#prayer" className="btn-flame !py-2.5">
+          <Link href="/#prayer" className="btn-lemon !py-2.5">
             Prayer request
           </Link>
         </nav>
@@ -110,7 +100,7 @@ export default function Header() {
               }`}
               style={{ transitionDelay: open ? `${120 + i * 50}ms` : "0ms" }}
             >
-              <span className="eyebrow tabular text-flame">{String(i + 1).padStart(2, "0")}</span>
+              <span className="eyebrow tabular text-lemon">{String(i + 1).padStart(2, "0")}</span>
               {item.label}
             </Link>
           ))}

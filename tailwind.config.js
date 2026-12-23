@@ -18,13 +18,17 @@ module.exports = {
           DEFAULT: "#F1ECE4",
           deep: "#E6DFD4",
         },
-        // Brand accent: a bolder take on the original TAC peach
-        flame: {
-          DEFAULT: "#FF5A1F",
-          deep: "#D9420C",
+        // Brand accent: lemon. Bright for accents on dark, deep for text on light,
+        // and a dark lemon gradient for large blocks (see .bg-lemon-gradient).
+        lemon: {
+          DEFAULT: "#C8F031",
+          bright: "#D9FF4A",
+          mid: "#8DB600",
+          deep: "#5E8209",
+          dark: "#3A5304",
         },
         peach: "#FED7AA",
-        ember: "#A9441D", // accessible orange for small text on light backgrounds
+        ember: "#4E6B05", // accessible deep lemon for small text and accents on light backgrounds
         stone: "#6B635B",
         background: "var(--background)",
         foreground: "var(--foreground)",

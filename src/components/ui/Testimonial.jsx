@@ -114,37 +114,37 @@ export default function Testimonial() {
   const long = current?.message?.length > 320;
 
   return (
-    <section id="testimonies" className="bg-flame py-24 text-ink md:py-32">
+    <section id="testimonies" className="bg-lemon-gradient py-24 text-paper md:py-32">
       <div className="shell">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <Reveal>
-              <span className="pill border-ink/25 text-ink before:!bg-ink">Testimonies</span>
+              <span className="pill border-paper/25 text-paper/90">Testimonies</span>
             </Reveal>
             <Reveal as="h2" delay={80} className="display mt-6 text-display-xl">
-              What God <span className="accent">has done.</span>
+              What God <span className="accent text-lemon">has done.</span>
             </Reveal>
           </div>
           <Reveal delay={160}>
-            <button type="button" onClick={() => setModalOpen(true)} className="btn-ink">
+            <button type="button" onClick={() => setModalOpen(true)} className="btn-lemon">
               Share your testimony
             </button>
           </Reveal>
         </div>
 
-        <div className="mt-14 border-t border-ink/20 pt-12 md:mt-20 md:pt-16" aria-live="polite">
+        <div className="mt-14 border-t border-paper/20 pt-12 md:mt-20 md:pt-16" aria-live="polite">
           {status === "loading" && (
             <div className="space-y-4" aria-label="Loading testimonies">
-              <div className="h-8 w-11/12 animate-pulse bg-ink/10" />
-              <div className="h-8 w-10/12 animate-pulse bg-ink/10" />
-              <div className="h-8 w-7/12 animate-pulse bg-ink/10" />
+              <div className="h-8 w-11/12 animate-pulse bg-paper/10" />
+              <div className="h-8 w-10/12 animate-pulse bg-paper/10" />
+              <div className="h-8 w-7/12 animate-pulse bg-paper/10" />
             </div>
           )}
 
           {status === "error" && (
             <div className="max-w-lg">
               <p className="display text-display-sm">We couldn&rsquo;t load testimonies just now.</p>
-              <button type="button" onClick={load} className="btn-line-dark mt-6">
+              <button type="button" onClick={load} className="btn-line-light mt-6">
                 Try again
               </button>
             </div>
@@ -163,7 +163,7 @@ export default function Testimonial() {
                   fade ? "translate-y-2 opacity-0" : "opacity-100"
                 }`}
               >
-                <span aria-hidden="true" className="accent block text-[7rem] leading-[0.5] text-ink">
+                <span aria-hidden="true" className="accent block text-[7rem] leading-[0.5] text-lemon">
                   &ldquo;
                 </span>
                 <blockquote
@@ -175,14 +175,14 @@ export default function Testimonial() {
                 </blockquote>
                 <figcaption className="mt-10 flex items-center gap-4">
                   {current.fileLink && (
-                    <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-ink/10">
+                    <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-paper/10">
                       <Image src={https(current.fileLink)} alt="" fill sizes="56px" className="object-cover" />
                     </span>
                   )}
                   <span>
                     <span className="block font-semibold">{current.by}</span>
                     {current.createdAt && (
-                      <span className="block text-sm text-ink/70">Shared {formatDate(current.createdAt)}</span>
+                      <span className="block text-sm text-paper/65">Shared {formatDate(current.createdAt)}</span>
                     )}
                   </span>
                 </figcaption>
@@ -192,14 +192,14 @@ export default function Testimonial() {
                 <div className="flex items-end justify-between gap-6 lg:col-span-3 lg:flex-col lg:items-end">
                   <p className="display tabular text-5xl">
                     {String(index + 1).padStart(2, "0")}
-                    <span className="text-ink/40"> / {String(items.length).padStart(2, "0")}</span>
+                    <span className="text-paper/40"> / {String(items.length).padStart(2, "0")}</span>
                   </p>
                   <div className="flex gap-3">
                     <button
                       type="button"
                       onClick={() => go(-1)}
                       aria-label="Previous testimony"
-                      className="grid h-12 w-12 place-items-center rounded-full border border-ink/30 transition-colors hover:bg-ink hover:text-flame"
+                      className="grid h-12 w-12 place-items-center rounded-full border border-paper/30 transition-colors hover:border-lemon hover:bg-lemon hover:text-ink"
                     >
                       <span aria-hidden="true">←</span>
                     </button>
@@ -207,7 +207,7 @@ export default function Testimonial() {
                       type="button"
                       onClick={() => go(1)}
                       aria-label="Next testimony"
-                      className="grid h-12 w-12 place-items-center rounded-full border border-ink/30 transition-colors hover:bg-ink hover:text-flame"
+                      className="grid h-12 w-12 place-items-center rounded-full border border-paper/30 transition-colors hover:border-lemon hover:bg-lemon hover:text-ink"
                     >
                       <span aria-hidden="true">→</span>
                     </button>

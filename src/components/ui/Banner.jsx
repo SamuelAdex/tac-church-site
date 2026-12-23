@@ -11,7 +11,7 @@ function Star() {
 export default function Banner() {
   const items = [...bannerPhrases, ...bannerPhrases];
   return (
-    <div className="overflow-hidden bg-flame py-5 text-ink md:py-7" role="presentation">
+    <div className="overflow-hidden bg-lemon py-5 text-ink md:py-7" role="presentation">
       <ul className="marquee items-center" style={{ "--marquee-duration": "55s" }} aria-hidden="true">
         {items.map((p, i) => (
           <li key={i} className="flex items-center">

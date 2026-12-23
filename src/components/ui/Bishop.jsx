@@ -17,7 +17,7 @@ export default function Bishop() {
         <Reveal className="relative lg:col-span-6">
           <div className="relative mx-auto max-w-lg">
             <div
-              className="absolute inset-x-[8%] bottom-0 top-[22%] rounded-t-full bg-[radial-gradient(circle_at_50%_40%,rgba(255,90,31,0.55),rgba(255,90,31,0.08)_60%,transparent_75%)]"
+              className="absolute inset-x-[8%] bottom-0 top-[22%] rounded-t-full bg-[radial-gradient(circle_at_50%_40%,rgba(200,240,49,0.55),rgba(200,240,49,0.08)_60%,transparent_75%)]"
               aria-hidden="true"
             />
             <div className="relative aspect-[373/385]">
@@ -42,7 +42,7 @@ export default function Bishop() {
             <br />
             Moses Anozie
           </Reveal>
-          <Reveal as="p" delay={140} className="accent mt-4 text-2xl text-flame md:text-3xl">
+          <Reveal as="p" delay={140} className="accent mt-4 text-2xl text-lemon md:text-3xl">
             Our father. Our covering. Our mentor.
           </Reveal>
           <div className="mt-8 space-y-5 leading-relaxed text-paper/70">

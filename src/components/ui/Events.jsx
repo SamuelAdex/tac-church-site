@@ -43,7 +43,7 @@ export default function Events() {
           label="Yearly programmes"
           title={
             <>
-              Seasons of <span className="accent text-flame">His move.</span>
+              Seasons of <span className="accent text-lemon">His move.</span>
             </>
           }
           intro="Programmes orchestrated to bring God's timely move within the year, as the Lord may direct."
@@ -57,8 +57,8 @@ export default function Events() {
               delay={i * 80}
               className="group border-b border-paper/15 px-1 py-8 transition-colors duration-300 hover:bg-paper/[0.03] sm:px-6 lg:border-b-0 lg:border-r lg:last:border-r-0"
             >
-              <span className="eyebrow tabular text-flame">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="display mt-4 text-[2.1rem] leading-[0.92] transition-colors duration-300 group-hover:text-flame">{p.name}</h3>
+              <span className="eyebrow tabular text-lemon">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="display mt-4 text-[2.1rem] leading-[0.92] transition-colors duration-300 group-hover:text-lemon">{p.name}</h3>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-paper/60">{p.text}</p>
             </Reveal>
           ))}

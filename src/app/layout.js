@@ -33,7 +33,6 @@ const SITE_URL = "https://thearenaofchampions.org";
 const TITLE = "The Arena of Champions — Raising Champions for Global Impact";
 const DESCRIPTION =
   "The Arena of Champions is a church in Owerri, Imo State. Five Sunday services, yearly conferences, and a School of Ministry — pointing people to the life of a champion.";
-const LOGO = "https://res.cloudinary.com/samueladexcloudinary/image/upload/v1739623614/ch_logo_cg7qlr.png";
 const OG_IMAGE =
   "https://res.cloudinary.com/samueladexcloudinary/image/upload/c_crop,g_north,h_0.82/c_fill,w_1200,h_630,g_auto/f_jpg,q_auto/v1748796526/FB_IMG_1748600889597_e1zmtu.jpg";
 
@@ -52,7 +51,6 @@ export const metadata = {
   description: DESCRIPTION,
   keywords: ["The Arena of Champions", "TAC", "church in Owerri", "Bishop Moses Anozie", "Lyrics Amplified", "His Glory Conference", "School of Ministry"],
   applicationName: "The Arena of Champions",
-  icons: { icon: LOGO, shortcut: LOGO, apple: LOGO },
   alternates: { canonical: SITE_URL },
   robots: { index: true, follow: true },
   openGraph: {

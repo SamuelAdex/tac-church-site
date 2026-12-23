@@ -19,11 +19,11 @@
   }
 
   ::selection {
-    @apply bg-flame text-ink;
+    @apply bg-lemon text-ink;
   }
 
   :focus-visible {
-    outline: 2px solid #ff5a1f;
+    outline: 2px solid #8db600;
     outline-offset: 3px;
   }
 
@@ -75,6 +75,22 @@
     letter-spacing: -0.02em;
   }
 
+  /* Accent on light backgrounds: ink italic on a lemon highlighter stroke */
+  .accent-mark {
+    @apply text-ink;
+    background-image: linear-gradient(transparent 12%, #c8f031 12%, #c8f031 88%, transparent 88%);
+    padding: 0 0.12em;
+    margin: 0 -0.04em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Dark lemon gradient for large brand blocks (footer, testimonies), as CCI does with deep red */
+  .bg-lemon-gradient {
+    background-color: #3a5304;
+    background-image: linear-gradient(180deg, #557a06 0%, #44620a 55%, #324803 100%);
+  }
+
   .eyebrow {
     @apply text-[0.68rem] font-semibold uppercase tracking-[0.22em];
   }
@@ -85,20 +101,20 @@
   }
   .pill::before {
     content: "";
-    @apply h-1.5 w-1.5 rounded-full bg-flame;
+    @apply h-1.5 w-1.5 rounded-full bg-lemon;
   }
 
   .btn {
     @apply inline-flex items-center justify-center gap-3 rounded-full px-6 py-3.5 text-[0.78rem] font-semibold uppercase tracking-[0.14em] transition-[background-color,color,border-color,transform] duration-300 active:scale-[0.98];
   }
-  .btn-flame {
-    @apply btn bg-flame text-ink hover:bg-paper;
+  .btn-lemon {
+    @apply btn bg-lemon text-ink hover:bg-paper;
   }
   .btn-light {
-    @apply btn bg-paper text-ink hover:bg-flame;
+    @apply btn bg-paper text-ink hover:bg-lemon;
   }
   .btn-ink {
-    @apply btn bg-ink text-paper hover:bg-flame hover:text-ink;
+    @apply btn bg-ink text-paper hover:bg-lemon hover:text-ink;
   }
   .btn-line-light {
     @apply btn border border-paper/35 text-paper hover:border-paper hover:bg-paper hover:text-ink;
@@ -130,7 +146,7 @@
     opacity: 0.4;
   }
   .field:focus {
-    border-color: #ff5a1f;
+    border-color: #8db600;
   }
 }
 

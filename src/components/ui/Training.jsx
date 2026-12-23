@@ -39,7 +39,7 @@ export default function Training() {
           size="xl"
           title={
             <>
-              Grow in <span className="accent text-flame">the house.</span>
+              Grow in <span className="accent accent-mark">the house.</span>
             </>
           }
           intro="Classes for every stage — from your first steps in faith to serving on the altar, behind the camera or with the choir."

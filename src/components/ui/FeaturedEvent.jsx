@@ -30,7 +30,7 @@ export default function FeaturedEvent() {
             </Reveal>
             <Reveal as="h2" delay={80} className="display mt-6 text-display-xl">
               {event.title}
-              {event.edition && <span className="accent ml-3 text-flame">{event.edition}</span>}
+              {event.edition && <span className="accent ml-3 accent-mark">{event.edition}</span>}
             </Reveal>
           </div>
           {past && (

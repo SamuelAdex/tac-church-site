@@ -58,7 +58,7 @@ const SupportUsButton = ({ setIsPaymentModal }) => {
             aria-selected={tab === i}
             onClick={() => setTab(i)}
             className={`-mb-px border-b-2 pb-3 text-sm font-semibold transition-colors ${
-              tab === i ? "border-flame text-ink" : "border-transparent text-stone hover:text-ink"
+              tab === i ? "border-lemon text-ink" : "border-transparent text-stone hover:text-ink"
             }`}
           >
             {t}

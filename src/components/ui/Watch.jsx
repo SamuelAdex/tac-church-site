@@ -19,7 +19,7 @@ export default function Watch() {
               <span className="pill border-ink/15 text-ink/70">Sermons</span>
             </Reveal>
             <Reveal as="h2" delay={80} className="display mt-6 text-display-xl">
-              Watch. Listen. <span className="accent text-flame">Grow.</span>
+              Watch. Listen. <span className="accent accent-mark">Grow.</span>
             </Reveal>
           </div>
           <Reveal delay={160} className="lg:col-span-4 lg:col-start-9 lg:pb-3">
@@ -38,14 +38,14 @@ export default function Watch() {
                 <Image src={sermon.poster} alt="" fill sizes="(min-width: 1024px) 64vw, 100vw" className="object-cover transition-transform duration-[1.4s] ease-out-expo group-hover:scale-[1.04]" />
                 <span className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
                 <span className="absolute inset-0 grid place-items-center">
-                  <span className="grid h-20 w-20 place-items-center rounded-full bg-flame text-ink shadow-[0_0_0_12px_rgba(255,90,31,0.25)] transition-transform duration-500 ease-out-expo group-hover:scale-110 md:h-24 md:w-24">
+                  <span className="grid h-20 w-20 place-items-center rounded-full bg-lemon text-ink shadow-[0_0_0_12px_rgba(200,240,49,0.25)] transition-transform duration-500 ease-out-expo group-hover:scale-110 md:h-24 md:w-24">
                     <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7" fill="currentColor" aria-hidden="true">
                       <path d="M7 4.5v15l13-7.5z" />
                     </svg>
                   </span>
                 </span>
                 <span className="absolute bottom-6 left-6 md:bottom-8 md:left-8">
-                  <span className="eyebrow block text-flame">Sermon extract</span>
+                  <span className="eyebrow block text-lemon">Sermon extract</span>
                   <span className="display mt-1 block text-2xl md:text-4xl">From the pulpit</span>
                 </span>
               </button>
@@ -62,7 +62,7 @@ export default function Watch() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-full flex-col justify-between bg-ink p-7 text-paper transition-colors duration-300 hover:bg-flame hover:text-ink"
+                  className="group flex h-full flex-col justify-between bg-ink p-7 text-paper transition-colors duration-300 hover:bg-lemon hover:text-ink"
                 >
                   <span className="flex items-center justify-between">
                     <Icon className="text-3xl" aria-hidden="true" />
