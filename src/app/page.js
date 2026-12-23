@@ -3,9 +3,11 @@ import Banner from "@/components/ui/Banner";
 import Bishop from "@/components/ui/Bishop";
 import Events from "@/components/ui/Events";
 import FeaturedEvent from "@/components/ui/FeaturedEvent";
+import EnterArena from "@/components/ui/EnterArena";
 import Footer from "@/components/ui/Footer";
 import Header from "@/components/ui/Header";
 import Hero from "@/components/ui/Hero";
+import Intro from "@/components/ui/Intro";
 import PrayerAndGive from "@/components/ui/PrayerAndGive";
 import Testimonial from "@/components/ui/Testimonial";
 import Training from "@/components/ui/Training";
@@ -20,10 +22,12 @@ export const revalidate = 3600;
 export default function Home() {
   return (
     <>
+      <Intro />
       <Header />
       <main>
         <Hero />
         <Banner />
+        <EnterArena />
         <Welcome />
         <Visit />
         <FeaturedEvent />

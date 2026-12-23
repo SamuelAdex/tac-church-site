@@ -4,7 +4,7 @@ import { bishop, photos } from "@/utils/site";
 
 export default function Bishop() {
   return (
-    <section id="bishop" className="grain relative overflow-hidden bg-ink py-24 text-paper md:py-32">
+    <section id="bishop" className="grain relative overflow-hidden bg-ink-lemon py-24 text-paper md:py-32">
       {/* Oversized outline name behind the portrait */}
       <p
         aria-hidden="true"
@@ -42,7 +42,7 @@ export default function Bishop() {
             <br />
             Moses Anozie
           </Reveal>
-          <Reveal as="p" delay={140} className="accent mt-4 text-2xl text-lemon md:text-3xl">
+          <Reveal as="p" delay={140} className="accent mt-4 text-2xl text-lemon-grad md:text-3xl">
             Our father. Our covering. Our mentor.
           </Reveal>
           <div className="mt-8 space-y-5 leading-relaxed text-paper/70">

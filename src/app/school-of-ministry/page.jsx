@@ -36,7 +36,7 @@ export default function SchoolOfMinistry() {
         <div className="shell relative z-10 pb-16 pt-40 md:pb-24 md:pt-52">
           <p className="fade-up"><span className="pill border-paper/20 text-paper/85">The Arena of Champions</span></p>
           <h1 className="display fade-up mt-6 max-w-[14ch] text-mega" style={{ "--delay": "120ms" }}>
-            School of <span className="accent block text-[0.5em] text-lemon">Ministry.</span>
+            School of <span className="accent block text-[0.5em] text-lemon-grad">Ministry.</span>
           </h1>
           <p className="fade-up mt-6 max-w-md text-lg leading-relaxed text-paper/75" style={{ "--delay": "240ms" }}>
             Equipping champions for global impact — grounding in the Word, ministry and leadership for those called to

@@ -41,7 +41,7 @@ export default function Footer() {
           <div className="lg:col-span-5">
             <Image src={logoHorizontal} alt="The Arena of Champions" className="h-12 w-auto md:h-14" sizes="240px" />
             <p className="display mt-8 max-w-sm text-display-md">
-              Pointing people to the life of a <span className="accent text-lemon">champion.</span>
+              Pointing people to the life of a <span className="accent text-lemon-grad">champion.</span>
             </p>
             <address className="mt-8 not-italic leading-relaxed text-paper/60">
               {church.address.line1}

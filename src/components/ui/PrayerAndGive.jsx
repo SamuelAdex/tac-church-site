@@ -70,11 +70,11 @@ export default function PrayerAndGive() {
         </div>
 
         <Reveal id="give" delay={160} className="lg:col-span-4 lg:col-start-9">
-          <div className="grain flex h-full flex-col bg-ink p-8 text-paper md:p-10">
+          <div className="grain flex h-full flex-col bg-lemon-gradient p-8 text-paper md:p-10">
             <div className="relative z-10 flex h-full flex-col">
               <p className="eyebrow text-lemon">Give</p>
               <h3 className="display mt-5 text-display-md">
-                Partner with what God is doing <span className="accent text-lemon">here.</span>
+                Partner with what God is doing <span className="accent text-lemon-grad">here.</span>
               </h3>
               <p className="mt-5 leading-relaxed text-paper/70">
                 Your giving supports the work of the ministry, outreach, and our church building project. Give securely

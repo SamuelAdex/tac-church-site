@@ -5,7 +5,7 @@ import { church, sundayServices, unifiedServices } from "@/utils/site";
 
 export default function Visit() {
   return (
-    <section id="visit" className="grain bg-ink py-24 text-paper md:py-36">
+    <section id="visit" className="grain bg-ink-lemon py-24 text-paper md:py-36">
       <div className="shell relative z-10 grid gap-16 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
@@ -14,7 +14,7 @@ export default function Visit() {
               label="This Sunday"
               title={
                 <>
-                  Five services. <span className="accent text-lemon">One family.</span>
+                  Five services. <span className="accent text-lemon-grad">One family.</span>
                 </>
               }
               intro="Five impartation services every Sunday, so church fits your morning — not the other way round. Each one is about an hour and ten minutes."

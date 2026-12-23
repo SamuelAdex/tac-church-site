@@ -34,7 +34,7 @@ function Ribbon({ items, reverse = false, duration }) {
 
 export default function Events() {
   return (
-    <section id="events" className="grain overflow-hidden bg-ink py-24 text-paper md:py-32">
+    <section id="events" className="grain overflow-hidden bg-ink-lemon py-24 text-paper md:py-32">
       <div className="shell relative z-10">
         <SectionHead
           tone="light"
@@ -43,7 +43,7 @@ export default function Events() {
           label="Yearly programmes"
           title={
             <>
-              Seasons of <span className="accent text-lemon">His move.</span>
+              Seasons of <span className="accent text-lemon-grad">His move.</span>
             </>
           }
           intro="Programmes orchestrated to bring God's timely move within the year, as the Lord may direct."

@@ -122,7 +122,7 @@ export default function Testimonial() {
               <span className="pill border-paper/25 text-paper/90">Testimonies</span>
             </Reveal>
             <Reveal as="h2" delay={80} className="display mt-6 text-display-xl">
-              What God <span className="accent text-lemon">has done.</span>
+              What God <span className="accent text-lemon-grad">has done.</span>
             </Reveal>
           </div>
           <Reveal delay={160}>
@@ -163,7 +163,7 @@ export default function Testimonial() {
                   fade ? "translate-y-2 opacity-0" : "opacity-100"
                 }`}
               >
-                <span aria-hidden="true" className="accent block text-[7rem] leading-[0.5] text-lemon">
+                <span aria-hidden="true" className="accent block text-[7rem] leading-[0.5] text-lemon-grad">
                   &ldquo;
                 </span>
                 <blockquote
@@ -199,7 +199,7 @@ export default function Testimonial() {
                       type="button"
                       onClick={() => go(-1)}
                       aria-label="Previous testimony"
-                      className="grid h-12 w-12 place-items-center rounded-full border border-paper/30 transition-colors hover:border-lemon hover:bg-lemon hover:text-ink"
+                      className="grid h-12 w-12 place-items-center rounded-full border border-paper/30 transition-colors hover:border-lemon hover:bg-lemon-grad hover:text-ink"
                     >
                       <span aria-hidden="true">←</span>
                     </button>
@@ -207,7 +207,7 @@ export default function Testimonial() {
                       type="button"
                       onClick={() => go(1)}
                       aria-label="Next testimony"
-                      className="grid h-12 w-12 place-items-center rounded-full border border-paper/30 transition-colors hover:border-lemon hover:bg-lemon hover:text-ink"
+                      className="grid h-12 w-12 place-items-center rounded-full border border-paper/30 transition-colors hover:border-lemon hover:bg-lemon-grad hover:text-ink"
                     >
                       <span aria-hidden="true">→</span>
                     </button>

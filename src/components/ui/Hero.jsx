@@ -46,7 +46,7 @@ function NextService() {
   if (status.live) {
     return (
       <Link href={church.watchLive} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-5">
-        <span className="live-dot grid h-3 w-3 place-items-center rounded-full bg-lemon text-lemon" />
+        <span className="live-dot grid h-3 w-3 place-items-center rounded-full bg-lemon-grad text-lemon" />
         <span>
           <span className="eyebrow block text-lemon">Live now</span>
           <span className="display mt-1 block text-3xl">
@@ -90,7 +90,7 @@ export default function Hero() {
   }, [active]);
 
   return (
-    <section className="grain relative flex min-h-[100svh] flex-col overflow-hidden bg-ink text-paper">
+    <section id="top" className="grain relative flex min-h-[100svh] flex-col overflow-hidden bg-ink text-paper">
       {/* Slides */}
       <div className="absolute inset-0" aria-hidden="true">
         {heroSlides.map((s, i) => (
@@ -112,6 +112,9 @@ export default function Hero() {
         <div className="absolute inset-0 bg-ink/45" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/70" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_100%,rgba(200,240,49,0.2),transparent_55%)]" />
+        {/* Stadium floodlights */}
+        <span className="floodlight left-[-12%] md:left-[-4%]" data-side="left" />
+        <span className="floodlight right-[-12%] md:right-[-4%]" data-side="right" />
       </div>
 
       <div className="shell relative z-10 mt-auto pb-8 pt-36">
@@ -131,7 +134,7 @@ export default function Hero() {
             </span>
           </span>
           <span className="line-mask">
-            <span className="accent line-rise block text-[0.42em] leading-[1.05] text-lemon" style={{ "--delay": "360ms" }}>
+            <span className="accent line-rise block text-[0.42em] leading-[1.05] text-lemon-grad" style={{ "--delay": "360ms" }}>
               for global impact.
             </span>
           </span>
@@ -173,7 +176,7 @@ export default function Hero() {
                 {i === active && (
                   <span
                     key={active}
-                    className="slide-progress absolute inset-x-0 top-1/2 h-px bg-lemon"
+                    className="slide-progress absolute inset-x-0 top-1/2 h-px bg-lemon-grad"
                     style={{ "--slide-ms": `${SLIDE_MS}ms` }}
                   />
                 )}

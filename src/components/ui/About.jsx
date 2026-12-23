@@ -18,14 +18,14 @@ export default function About() {
           <span className="pill border-paper/20 text-paper/85">Who we are</span>
         </Reveal>
         <Reveal as="h2" delay={80} className="display mt-6 max-w-[12ch] text-display-xl">
-          The church with a <span className="accent text-lemon">difference.</span>
+          The church with a <span className="accent text-lemon-grad">difference.</span>
         </Reveal>
 
         <div className="mt-14 grid gap-10 border-t border-paper/15 pt-10 lg:grid-cols-12">
           <Reveal delay={140} className="lg:col-span-6">
             <p className="eyebrow text-lemon">Our vision</p>
             <p className="mt-4 text-2xl leading-snug text-paper/90 md:text-[1.75rem]">
-              {vision.before} <span className="accent text-lemon">{vision.emphasis}</span> {vision.after}
+              {vision.before} <span className="accent text-lemon-grad">{vision.emphasis}</span> {vision.after}
             </p>
           </Reveal>
           <Reveal delay={220} className="lg:col-span-5 lg:col-start-8">
