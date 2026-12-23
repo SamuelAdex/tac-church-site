@@ -311,12 +311,12 @@ export default function TermsAndConditions() {
             <section>
               <h2 className="text-2xl font-semibold text-gray-900 mb-3">14. Governing Law and Jurisdiction</h2>
               <p>
-                These Terms shall be governed by and construed in accordance with the laws of [Your Country/State], 
+                These Terms shall be governed by and construed in accordance with the laws of the Federal Republic of Nigeria, 
                 without regard to its conflict of law provisions.
               </p>
               <p className="mt-2">
                 Any disputes arising out of or relating to these Terms or the service shall be resolved in the 
-                courts of [Your Country/State], and you consent to the exclusive jurisdiction of such courts.
+                courts of Nigeria, and you consent to the exclusive jurisdiction of such courts.
               </p>
             </section>
 
@@ -330,7 +330,7 @@ export default function TermsAndConditions() {
               </p>
               <p className="mt-2">
                 If we cannot resolve the dispute informally, both parties agree to submit to binding arbitration 
-                in accordance with the laws of [Your Country/State].
+                in accordance with the laws of the Federal Republic of Nigeria.
               </p>
             </section>
 
@@ -394,9 +394,9 @@ export default function TermsAndConditions() {
               © {new Date().getFullYear()} The Champs Digital Library. All rights reserved.
             </p>
             <p className="text-sm text-gray-500 mt-2">
-              <a href="/privacy-policy" className="text-blue-600 hover:underline">Privacy Policy</a>
+              <a href="/privacy" className="text-blue-600 hover:underline">Privacy Policy</a>
               {' | '}
-              <a href="/terms-and-conditions" className="text-blue-600 hover:underline">Terms and Conditions</a>
+              <a href="/terms" className="text-blue-600 hover:underline">Terms and Conditions</a>
             </p>
           </div>
         </div>
