@@ -6,7 +6,6 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import Modal from "../elements/Modal";
 import Reveal from "../elements/Reveal";
-import SectionHead from "../elements/SectionHead";
 import { storeImage } from "@/utils/helpers";
 
 const EMPTY_FORM = { by: "", message: "" };
@@ -115,10 +114,17 @@ export default function Testimonial() {
   const long = current?.message?.length > 320;
 
   return (
-    <section id="testimonies" className="bg-peach py-24 text-ink md:py-36">
+    <section id="testimonies" className="bg-flame py-24 text-ink md:py-32">
       <div className="shell">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHead index="08" label="Testimonies" title="What God has done." />
+          <div>
+            <Reveal>
+              <span className="pill border-ink/25 text-ink before:!bg-ink">Testimonies</span>
+            </Reveal>
+            <Reveal as="h2" delay={80} className="display mt-6 text-display-xl">
+              What God <span className="accent">has done.</span>
+            </Reveal>
+          </div>
           <Reveal delay={160}>
             <button type="button" onClick={() => setModalOpen(true)} className="btn-ink">
               Share your testimony
@@ -137,7 +143,7 @@ export default function Testimonial() {
 
           {status === "error" && (
             <div className="max-w-lg">
-              <p className="font-serif text-display-sm font-light">We couldn&rsquo;t load testimonies just now.</p>
+              <p className="display text-display-sm">We couldn&rsquo;t load testimonies just now.</p>
               <button type="button" onClick={load} className="btn-line-dark mt-6">
                 Try again
               </button>
@@ -146,7 +152,7 @@ export default function Testimonial() {
 
           {status === "ready" && items.length === 0 && (
             <div className="max-w-lg">
-              <p className="font-serif text-display-sm font-light">No testimonies yet — be the first to share what God has done.</p>
+              <p className="display text-display-sm">No testimonies yet — be the first to share what God has done.</p>
             </div>
           )}
 
@@ -157,12 +163,12 @@ export default function Testimonial() {
                   fade ? "translate-y-2 opacity-0" : "opacity-100"
                 }`}
               >
-                <span aria-hidden="true" className="block font-serif text-[6rem] leading-[0.5] text-ember">
+                <span aria-hidden="true" className="accent block text-[7rem] leading-[0.5] text-ink">
                   &ldquo;
                 </span>
                 <blockquote
-                  className={`mt-4 max-h-[26rem] overflow-y-auto whitespace-pre-line pr-2 font-serif font-light text-pretty ${
-                    long ? "text-display-sm" : "text-display-md"
+                  className={`mt-4 max-h-[26rem] overflow-y-auto whitespace-pre-line pr-2 font-serif text-pretty ${
+                    long ? "text-2xl leading-snug md:text-[2rem]" : "text-3xl leading-[1.15] md:text-[2.75rem]"
                   }`}
                 >
                   {current.message}
@@ -176,7 +182,7 @@ export default function Testimonial() {
                   <span>
                     <span className="block font-semibold">{current.by}</span>
                     {current.createdAt && (
-                      <span className="block text-sm text-ink/60">Shared {formatDate(current.createdAt)}</span>
+                      <span className="block text-sm text-ink/70">Shared {formatDate(current.createdAt)}</span>
                     )}
                   </span>
                 </figcaption>
@@ -184,7 +190,7 @@ export default function Testimonial() {
 
               {items.length > 1 && (
                 <div className="flex items-end justify-between gap-6 lg:col-span-3 lg:flex-col lg:items-end">
-                  <p className="tabular font-serif text-3xl font-light">
+                  <p className="display tabular text-5xl">
                     {String(index + 1).padStart(2, "0")}
                     <span className="text-ink/40"> / {String(items.length).padStart(2, "0")}</span>
                   </p>
@@ -193,7 +199,7 @@ export default function Testimonial() {
                       type="button"
                       onClick={() => go(-1)}
                       aria-label="Previous testimony"
-                      className="grid h-12 w-12 place-items-center rounded-full border border-ink/30 transition-colors hover:bg-ink hover:text-peach"
+                      className="grid h-12 w-12 place-items-center rounded-full border border-ink/30 transition-colors hover:bg-ink hover:text-flame"
                     >
                       <span aria-hidden="true">←</span>
                     </button>
@@ -201,7 +207,7 @@ export default function Testimonial() {
                       type="button"
                       onClick={() => go(1)}
                       aria-label="Next testimony"
-                      className="grid h-12 w-12 place-items-center rounded-full border border-ink/30 transition-colors hover:bg-ink hover:text-peach"
+                      className="grid h-12 w-12 place-items-center rounded-full border border-ink/30 transition-colors hover:bg-ink hover:text-flame"
                     >
                       <span aria-hidden="true">→</span>
                     </button>
@@ -216,7 +222,7 @@ export default function Testimonial() {
       <Modal isOpen={modalOpen} onCloseModal={closeModal} label="Share your testimony" panelClassName="bg-paper text-ink">
         <form onSubmit={submit} className="p-7 md:p-10">
           <p className="eyebrow text-ember">Testimony</p>
-          <h3 className="mt-3 max-w-[16ch] font-serif text-display-sm font-light">Tell us what the Lord has done.</h3>
+          <h3 className="display mt-3 max-w-[16ch] text-display-sm">Tell us what the Lord has done.</h3>
           <p className="mt-3 text-[0.95rem] leading-relaxed text-stone">
             Your testimony will appear on this page to encourage others.
           </p>

@@ -1,27 +1,34 @@
 import Reveal from "./Reveal";
 
 /**
- * Numbered section marker + serif heading, used to open every homepage section.
- * `tone` is "dark" for ink text on light backgrounds, "light" for the reverse.
+ * Pill badge + condensed display heading (+ optional intro).
+ * `tone`: "dark" = ink text on light backgrounds, "light" = the reverse.
+ * `align`: "left" | "center".
  */
-export default function SectionHead({ index, label, title, intro, tone = "dark", className = "" }) {
-  const muted = tone === "light" ? "text-paper/60" : "text-stone";
-  const rule = tone === "light" ? "bg-paper/25" : "bg-ink/15";
+export default function SectionHead({ label, title, intro, tone = "dark", align = "left", size = "lg", className = "" }) {
+  const muted = tone === "light" ? "text-paper/65" : "text-stone";
+  const pillTone = tone === "light" ? "border-paper/20 text-paper/80" : "border-ink/15 text-ink/70";
+  const centered = align === "center";
+  const sizes = { xl: "text-display-xl", lg: "text-display-lg", md: "text-display-md" };
 
   return (
-    <div className={className}>
-      <Reveal className={`flex items-center gap-4 ${muted}`}>
-        <span className="eyebrow tabular">{index}</span>
-        <span className={`h-px w-10 ${rule}`} aria-hidden="true" />
-        <span className="eyebrow">{label}</span>
-      </Reveal>
+    <div className={`${centered ? "mx-auto text-center" : ""} ${className}`}>
+      {label && (
+        <Reveal>
+          <span className={`pill ${pillTone}`}>{label}</span>
+        </Reveal>
+      )}
       {title && (
-        <Reveal as="h2" delay={80} className="mt-6 max-w-[18ch] font-serif text-display-lg font-light text-balance">
+        <Reveal
+          as="h2"
+          delay={80}
+          className={`display mt-6 ${sizes[size]} text-balance ${centered ? "mx-auto max-w-[16ch]" : "max-w-[15ch]"}`}
+        >
           {title}
         </Reveal>
       )}
       {intro && (
-        <Reveal as="p" delay={160} className={`mt-6 max-w-xl text-lg leading-relaxed text-pretty ${muted}`}>
+        <Reveal as="p" delay={160} className={`mt-6 max-w-xl text-lg leading-relaxed text-pretty ${muted} ${centered ? "mx-auto" : ""}`}>
           {intro}
         </Reveal>
       )}

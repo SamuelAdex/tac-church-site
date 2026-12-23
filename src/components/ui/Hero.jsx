@@ -1,74 +1,190 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { church, photos } from "@/utils/site";
+import { useEffect, useState } from "react";
+import { church, heroSlides, sundaySchedule } from "@/utils/site";
 
-const FACTS = [
-  { label: "Sundays", value: "Five services from 7:00 AM", href: "#visit" },
-  { label: "Online", value: "Watch live on Facebook", href: church.watchLive, external: true },
-  { label: "Find us", value: "Nekede, Owerri", href: church.address.mapsUrl, external: true },
-];
+const SLIDE_MS = 7000;
+
+/** Works out the next Sunday service (or whether one is on now) in West Africa Time. */
+function getServiceStatus(nowMs) {
+  const { firstStart, lastEnd, utcOffsetHours } = sundaySchedule;
+  const offset = utcOffsetHours * 3600_000;
+  const local = new Date(nowMs + offset); // read with UTC getters = local church time
+  const day = local.getUTCDay();
+  const minutes = local.getUTCHours() * 60 + local.getUTCMinutes();
+  const start = firstStart.h * 60 + firstStart.m;
+  const end = lastEnd.h * 60 + lastEnd.m;
+
+  if (day === 0 && minutes >= start && minutes < end) return { live: true };
+
+  let daysAhead = (7 - day) % 7;
+  if (day === 0 && minutes >= end) daysAhead = 7;
+  const target = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + daysAhead, firstStart.h, firstStart.m) - offset;
+  const diff = Math.max(0, target - nowMs);
+  return {
+    live: false,
+    days: Math.floor(diff / 86_400_000),
+    hours: Math.floor((diff % 86_400_000) / 3_600_000),
+    mins: Math.floor((diff % 3_600_000) / 60_000),
+  };
+}
+
+function NextService() {
+  const [status, setStatus] = useState(null);
+
+  useEffect(() => {
+    const tick = () => setStatus(getServiceStatus(Date.now()));
+    tick();
+    const id = setInterval(tick, 30_000);
+    return () => clearInterval(id);
+  }, []);
+
+  if (!status) return <div className="h-[4.5rem]" aria-hidden="true" />;
+
+  if (status.live) {
+    return (
+      <Link href={church.watchLive} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-5">
+        <span className="live-dot grid h-3 w-3 place-items-center rounded-full bg-flame text-flame" />
+        <span>
+          <span className="eyebrow block text-flame">Live now</span>
+          <span className="display mt-1 block text-3xl">
+            Sunday service <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+          </span>
+        </span>
+      </Link>
+    );
+  }
+
+  const units = [
+    { v: status.days, l: "Days" },
+    { v: status.hours, l: "Hrs" },
+    { v: status.mins, l: "Min" },
+  ];
+
+  return (
+    <Link href="#visit" className="group flex items-end gap-6">
+      <span>
+        <span className="eyebrow block text-paper/55">Next service</span>
+        <span className="mt-1 block text-sm text-paper/80">Sunday · 7:00 AM</span>
+      </span>
+      <span className="flex items-end gap-4" aria-label={`Starts in ${status.days} days, ${status.hours} hours and ${status.mins} minutes`}>
+        {units.map((u) => (
+          <span key={u.l} className="text-center">
+            <span className="display block text-[2.6rem] leading-none tabular">{String(u.v).padStart(2, "0")}</span>
+            <span className="eyebrow mt-1 block !text-[0.55rem] text-paper/50">{u.l}</span>
+          </span>
+        ))}
+      </span>
+    </Link>
+  );
+}
 
 export default function Hero() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const id = setTimeout(() => setActive((i) => (i + 1) % heroSlides.length), SLIDE_MS);
+    return () => clearTimeout(id);
+  }, [active]);
+
   return (
     <section className="grain relative flex min-h-[100svh] flex-col overflow-hidden bg-ink text-paper">
-      <div className="absolute inset-0">
-        <Image
-          src={photos.hero}
-          alt="The congregation worshipping with hands raised at The Arena of Champions"
-          fill
-          priority
-          sizes="100vw"
-          className="hero-media photo-grade object-cover object-[50%_35%]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/30" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/60 via-transparent to-transparent" />
+      {/* Slides */}
+      <div className="absolute inset-0" aria-hidden="true">
+        {heroSlides.map((s, i) => (
+          <div
+            key={s.src}
+            className={`absolute inset-0 transition-opacity duration-[1400ms] ease-out ${i === active ? "opacity-100" : "opacity-0"}`}
+          >
+            <Image
+              key={i === active ? `on-${active}` : `off-${i}`}
+              src={s.src}
+              alt=""
+              fill
+              priority={i === 0}
+              sizes="100vw"
+              className={`object-cover object-[50%_35%] ${i === active ? "kenburns" : ""}`}
+            />
+          </div>
+        ))}
+        <div className="absolute inset-0 bg-ink/45" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/70" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_100%,rgba(255,90,31,0.32),transparent_55%)]" />
       </div>
 
-      <div className="shell relative z-10 mt-auto pb-10 pt-36 md:pb-14">
-        <p className="fade-up eyebrow text-peach">Welcome to The Arena of Champions</p>
+      <div className="shell relative z-10 mt-auto pb-8 pt-36">
+        <p className="fade-up">
+          <span className="pill border-paper/20 text-paper/85">Welcome to The Arena of Champions</span>
+        </p>
 
-        <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:items-end">
-          <h1
-            className="fade-up font-serif text-display-xl font-light lg:col-span-8"
-            style={{ "--delay": "120ms" }}
-          >
-            The church with a difference, raising champions <em className="font-normal text-peach">for global impact.</em>
-          </h1>
+        <h1 className="display mt-7 text-mega">
+          <span className="line-mask">
+            <span className="line-rise" style={{ "--delay": "100ms" }}>
+              Raising
+            </span>
+          </span>
+          <span className="line-mask">
+            <span className="line-rise" style={{ "--delay": "220ms" }}>
+              Champions
+            </span>
+          </span>
+          <span className="line-mask">
+            <span className="accent line-rise block text-[0.42em] leading-[1.05] text-flame" style={{ "--delay": "360ms" }}>
+              for global impact.
+            </span>
+          </span>
+        </h1>
 
-          <div className="fade-up lg:col-span-4 lg:pb-3" style={{ "--delay": "260ms" }}>
-            <p className="max-w-sm text-lg leading-relaxed text-paper/75">
-              {church.motto}. Come as you are — there is a seat for you this Sunday.
+        <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="fade-up max-w-md" style={{ "--delay": "500ms" }}>
+            <p className="text-lg leading-relaxed text-paper/75">
+              The church with a difference — pointing people to the life of a champion. There&rsquo;s a seat for you this Sunday.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="#visit" className="btn-peach">
-                Plan your visit
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href={church.watchLive} target="_blank" rel="noopener noreferrer" className="btn-flame">
+                Watch live
               </Link>
-              <Link href={church.watchLive} target="_blank" rel="noopener noreferrer" className="btn-line-light">
-                Watch online
+              <Link href="#visit" className="btn-line-light">
+                Plan your visit
               </Link>
             </div>
           </div>
+
+          <div className="fade-up border-t border-paper/15 pt-6 lg:border-0 lg:pt-0" style={{ "--delay": "650ms" }}>
+            <NextService />
+          </div>
         </div>
 
-        <dl className="fade-up mt-16 grid border-t border-paper/15 sm:grid-cols-3" style={{ "--delay": "400ms" }}>
-          {FACTS.map((f) => (
-            <div key={f.label} className="border-b border-paper/15 py-5 sm:border-b-0 sm:pr-6">
-              <dt className="eyebrow text-paper/50">{f.label}</dt>
-              <dd className="mt-2">
-                <Link
-                  href={f.href}
-                  {...(f.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="group inline-flex items-center gap-2 text-[0.95rem]"
-                >
-                  {f.value}
-                  <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
-                    →
-                  </span>
-                </Link>
-              </dd>
-            </div>
-          ))}
-        </dl>
+        {/* Slide indicators */}
+        <div className="fade-up mt-12 flex items-center gap-6" style={{ "--delay": "800ms" }}>
+          <div className="flex flex-1 gap-2">
+            {heroSlides.map((s, i) => (
+              <button
+                key={s.src}
+                type="button"
+                onClick={() => setActive(i)}
+                aria-label={`Show photo ${i + 1}: ${s.caption}`}
+                aria-current={i === active}
+                className="group relative h-6 flex-1"
+              >
+                <span className="absolute inset-x-0 top-1/2 h-px bg-paper/20 transition-colors group-hover:bg-paper/40" />
+                {i === active && (
+                  <span
+                    key={active}
+                    className="slide-progress absolute inset-x-0 top-1/2 h-px bg-flame"
+                    style={{ "--slide-ms": `${SLIDE_MS}ms` }}
+                  />
+                )}
+                {i < active && <span className="absolute inset-x-0 top-1/2 h-px bg-paper/60" />}
+              </button>
+            ))}
+          </div>
+          <p className="eyebrow hidden w-48 text-right text-paper/55 sm:block" aria-live="polite">
+            {heroSlides[active].caption}
+          </p>
+        </div>
       </div>
     </section>
   );

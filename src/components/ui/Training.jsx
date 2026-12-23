@@ -32,12 +32,16 @@ export default function Training() {
   };
 
   return (
-    <section id="school" className="overflow-hidden bg-bone py-24 md:py-36">
+    <section id="school" className="overflow-hidden bg-paper py-24 md:py-32">
       <div className="shell flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
         <SectionHead
-          index="07"
-          label="Equipping"
-          title="Grow in the house."
+          label="Be equipped"
+          size="xl"
+          title={
+            <>
+              Grow in <span className="accent text-flame">the house.</span>
+            </>
+          }
           intro="Classes for every stage — from your first steps in faith to serving on the altar, behind the camera or with the choir."
         />
         <div className="flex gap-3">
@@ -54,23 +58,23 @@ export default function Training() {
         {trainings.map((t, i) => (
           <Reveal as="li" key={t.title} delay={i * 80} className="w-[80vw] shrink-0 sm:w-[22rem] lg:w-[26rem]">
             <article className="group flex h-full flex-col">
-              <div className="relative aspect-[4/5] overflow-hidden bg-bone-deep">
+              <div className="relative aspect-[4/5] overflow-hidden bg-ink">
                 <Image
                   src={t.image}
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 26rem, 80vw"
-                  className="photo-grade object-cover transition-transform duration-[1.4s] ease-out-expo group-hover:scale-[1.04]"
+                  className="object-cover transition-transform duration-[1.4s] ease-out-expo group-hover:scale-[1.05]"
                 />
-                <span className="eyebrow tabular absolute left-5 top-5 bg-paper px-2 py-1 text-ink">
+                <span className="display absolute left-5 top-4 text-2xl text-paper tabular drop-shadow">
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </div>
-              <h3 className="mt-6 font-serif text-[1.75rem] leading-tight">{t.title}</h3>
+              <h3 className="display mt-6 text-[2.2rem] leading-[0.92]">{t.title}</h3>
               <p className="mt-2 leading-relaxed text-stone">{t.text}</p>
               <div className="mt-auto pt-5">
                 {t.href ? (
-                  <Link href={t.href} className="link-rule text-ember">
+                  <Link href={t.href} className="btn-ink !px-5 !py-3">
                     {t.cta} <span aria-hidden="true">→</span>
                   </Link>
                 ) : (

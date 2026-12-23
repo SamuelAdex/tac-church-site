@@ -19,7 +19,7 @@ export function AccountCard({ label, accountName, accountNumber, bankName }) {
     <div className="flex items-center justify-between gap-4 py-5">
       <div>
         {label && <p className="eyebrow text-stone">{label}</p>}
-        <p className="mt-1 font-serif text-2xl tabular tracking-wide">{accountNumber}</p>
+        <p className="display mt-1 text-3xl tabular">{accountNumber}</p>
         <p className="mt-1 text-sm text-stone">
           {accountName} · {bankName}
         </p>

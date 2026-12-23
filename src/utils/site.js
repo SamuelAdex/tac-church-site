@@ -57,7 +57,53 @@ export const photos = {
   graduation: cld("v1749562239/IMG_0723-5_eu93za.jpg", { trim: 0.2 }),
   media: cld("v1749563749/media-camera_vxorno.jpg"),
   baptismal: cld("v1748796508/FB_IMG_1748599612842_ll8pfb.jpg", { trim: 0.2 }),
+  bishopStage: cld("v1748796492/FB_IMG_1748600278734_sgh3uj.jpg", { trim: 0.2, w: 2400 }),
+  worshipWide: cld("v1748796521/FB_IMG_1748600940909_rdtzlu.jpg", { trim: 0.2, w: 2400 }),
+  singer: cld("v1748796536/FB_IMG_1748600463792_vyyzho.jpg", { trim: 0.2 }),
 };
+
+// Hero slideshow, in order. Keep 3–5 strong wide photos.
+export const heroSlides = [
+  { src: photos.hero, alt: "The congregation worshipping with hands raised", caption: "Sunday worship" },
+  { src: cld("v1748796508/FB_IMG_1748599633372_jrdmot.jpg", { trim: 0.2, w: 2400 }), alt: "Bishop Moses Anozie ministering at the pulpit", caption: "His Glory Conference" },
+  { src: cld("v1748796494/FB_IMG_1748599796220_blreqg.jpg", { trim: 0.2, w: 2400 }), alt: "A packed hall in worship", caption: "His Glory Conference" },
+  { src: cld("v1748796526/FB_IMG_1748600895405_pk3umd.jpg", { trim: 0.2, w: 2400 }), alt: "Worshippers at the Lyrics Amplified concert", caption: "The Lyrics Amplified" },
+];
+
+// Phrases for the scrolling banner under the hero
+export const bannerPhrases = [
+  "Raising champions for global impact",
+  "Pointing people to the life of a champion",
+  "The church with a difference",
+  "Home of champions",
+];
+
+// Sunday window used by the hero's "next service" countdown (West Africa Time, UTC+1)
+export const sundaySchedule = { firstStart: { h: 7, m: 0 }, lastEnd: { h: 12, m: 30 }, utcOffsetHours: 1 };
+
+export const welcomeCards = [
+  {
+    kicker: "Who we are",
+    title: "About us",
+    href: "#about",
+    image: cld("v1748796508/FB_IMG_1748599633372_jrdmot.jpg", { trim: 0.2, w: 1200 }),
+    alt: "Bishop Moses Anozie at the pulpit",
+  },
+  {
+    kicker: "Join us this Sunday",
+    title: "Plan your visit",
+    href: "#visit",
+    image: cld("v1748796494/FB_IMG_1748599806720_tbemsu.jpg", { trim: 0.2, w: 1200 }),
+    alt: "The congregation gathered for service",
+  },
+  {
+    kicker: "Be equipped",
+    title: "School of Ministry",
+    href: "/school-of-ministry",
+    image: cld("v1749562239/IMG_0723-5_eu93za.jpg", { trim: 0.2, w: 1200 }),
+    alt: "School of Ministry graduates",
+  },
+];
 
 export const sundayServices = [
   { time: "7:00", period: "AM", name: "First Service", note: "The Wisdom Class — wisdom to stand out in every sphere of life" },

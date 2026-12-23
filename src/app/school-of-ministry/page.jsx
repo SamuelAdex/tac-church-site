@@ -29,14 +29,14 @@ export default function SchoolOfMinistry() {
             fill
             priority
             sizes="100vw"
-            className="hero-media photo-grade object-cover object-[50%_30%]"
+            className="kenburns object-cover object-[50%_30%]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/40" />
         </div>
         <div className="shell relative z-10 pb-16 pt-40 md:pb-24 md:pt-52">
-          <p className="fade-up eyebrow text-peach">The Arena of Champions</p>
-          <h1 className="fade-up mt-5 max-w-[14ch] font-serif text-display-xl font-light" style={{ "--delay": "120ms" }}>
-            School of <em className="font-normal text-peach">Ministry.</em>
+          <p className="fade-up"><span className="pill border-paper/20 text-paper/85">The Arena of Champions</span></p>
+          <h1 className="display fade-up mt-6 max-w-[14ch] text-mega" style={{ "--delay": "120ms" }}>
+            School of <span className="accent block text-[0.5em] text-flame">Ministry.</span>
           </h1>
           <p className="fade-up mt-6 max-w-md text-lg leading-relaxed text-paper/75" style={{ "--delay": "240ms" }}>
             Equipping champions for global impact — grounding in the Word, ministry and leadership for those called to

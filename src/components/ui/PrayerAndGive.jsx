@@ -33,13 +33,16 @@ export default function PrayerAndGive() {
   };
 
   return (
-    <section className="bg-paper py-24 md:py-36">
+    <section className="bg-paper py-24 md:py-32">
       <div className="shell grid gap-20 lg:grid-cols-12 lg:gap-12">
         <div id="prayer" className="lg:col-span-7">
           <SectionHead
-            index="09"
-            label="Prayer"
-            title="Let us pray with you."
+            label="Prayer request"
+            title={
+              <>
+                Let us <span className="accent text-flame">pray with you.</span>
+              </>
+            }
             intro="Whatever you are carrying, you don't carry it alone. Send us your request and our prayer team will stand with you."
           />
 
@@ -69,16 +72,16 @@ export default function PrayerAndGive() {
         <Reveal id="give" delay={160} className="lg:col-span-4 lg:col-start-9">
           <div className="grain flex h-full flex-col bg-ink p-8 text-paper md:p-10">
             <div className="relative z-10 flex h-full flex-col">
-              <p className="eyebrow text-peach">Give</p>
-              <h3 className="mt-5 font-serif text-display-sm font-light">
-                Partner with what God is doing <em className="font-normal text-peach">here.</em>
+              <p className="eyebrow text-flame">Give</p>
+              <h3 className="display mt-5 text-display-md">
+                Partner with what God is doing <span className="accent text-flame">here.</span>
               </h3>
               <p className="mt-5 leading-relaxed text-paper/70">
                 Your giving supports the work of the ministry, outreach, and our church building project. Give securely
                 online in Naira, or by transfer in dollars, pounds or euros.
               </p>
               <div className="mt-auto pt-10">
-                <button type="button" onClick={() => setGiveOpen(true)} className="btn-peach w-full">
+                <button type="button" onClick={() => setGiveOpen(true)} className="btn-flame w-full">
                   Give now
                 </button>
               </div>

@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --background: #f3eee6;
-  --foreground: #14110f;
+  --background: #faf7f2;
+  --foreground: #0b0a09;
 }
 
 @layer base {
@@ -14,22 +14,21 @@
   }
 
   body {
-    @apply bg-bone font-sans text-ink;
-    font-feature-settings: "ss01", "kern";
+    @apply bg-paper font-sans text-ink;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    @apply bg-peach text-ink;
+    @apply bg-flame text-ink;
   }
 
   :focus-visible {
-    outline: 2px solid #a9441d;
+    outline: 2px solid #ff5a1f;
     outline-offset: 3px;
   }
 
   [id] {
-    scroll-margin-top: 5.5rem;
+    scroll-margin-top: 5rem;
   }
 }
 
@@ -55,22 +54,54 @@
     @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12;
   }
 
-  /* Small uppercase section marker: "01 — This Sunday" */
+  /* Condensed display caps */
+  .display {
+    font-family: var(--font-display), Impact, sans-serif;
+    font-stretch: 62%;
+    font-variation-settings: "wdth" 62;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+  }
+
+  /* Serif italic accent used inside display headlines */
+  .accent {
+    font-family: var(--font-serif), Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    font-stretch: normal;
+    font-variation-settings: normal;
+    letter-spacing: -0.02em;
+  }
+
   .eyebrow {
-    @apply text-[0.7rem] font-semibold uppercase tracking-[0.22em];
+    @apply text-[0.68rem] font-semibold uppercase tracking-[0.22em];
+  }
+
+  /* Small badge above headings: ● Label */
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.2em];
+  }
+  .pill::before {
+    content: "";
+    @apply h-1.5 w-1.5 rounded-full bg-flame;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-3 rounded-full px-6 py-3.5 text-[0.8rem] font-semibold uppercase tracking-[0.14em] transition-colors duration-300;
+    @apply inline-flex items-center justify-center gap-3 rounded-full px-6 py-3.5 text-[0.78rem] font-semibold uppercase tracking-[0.14em] transition-[background-color,color,border-color,transform] duration-300 active:scale-[0.98];
   }
-  .btn-peach {
-    @apply btn bg-peach text-ink hover:bg-paper;
+  .btn-flame {
+    @apply btn bg-flame text-ink hover:bg-paper;
+  }
+  .btn-light {
+    @apply btn bg-paper text-ink hover:bg-flame;
   }
   .btn-ink {
-    @apply btn bg-ink text-paper hover:bg-ember;
+    @apply btn bg-ink text-paper hover:bg-flame hover:text-ink;
   }
   .btn-line-light {
-    @apply btn border border-paper/40 text-paper hover:border-paper hover:bg-paper hover:text-ink;
+    @apply btn border border-paper/35 text-paper hover:border-paper hover:bg-paper hover:text-ink;
   }
   .btn-line-dark {
     @apply btn border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-paper;
@@ -78,7 +109,7 @@
 
   /* Underlined text link with an animated rule */
   .link-rule {
-    @apply relative inline-flex items-center gap-2 pb-1 font-medium;
+    @apply relative inline-flex items-center gap-2 pb-1 font-semibold;
     background-image: linear-gradient(currentColor, currentColor);
     background-size: 100% 1px;
     background-position: 0 100%;
@@ -99,7 +130,7 @@
     opacity: 0.4;
   }
   .field:focus {
-    border-color: currentColor;
+    border-color: #ff5a1f;
   }
 }
 
@@ -113,29 +144,28 @@
   .tabular {
     font-variant-numeric: tabular-nums;
   }
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px currentColor;
+  }
 }
 
-/* Film grain: a light texture over dark sections so flat blacks feel printed */
+/* Film grain over dark sections */
 .grain::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.09;
+  opacity: 0.1;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Warm grade applied to documentary photography */
-.photo-grade {
-  filter: saturate(0.82) contrast(1.04) sepia(0.08);
 }
 
 /* Scroll reveal (see components/elements/Reveal.jsx) */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(32px);
   transition:
     opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
     transform 1s cubic-bezier(0.16, 1, 0.3, 1);
@@ -146,7 +176,68 @@
   transform: none;
 }
 
-/* Continuous photo ribbons in the programmes archive */
+/* Headline lines rise out of a mask, one after another */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.line-rise {
+  display: block;
+  animation: line-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+@keyframes line-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.fade-up {
+  animation: fade-up 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hero slideshow: slow drift on the active slide */
+.kenburns {
+  animation: kenburns 9s ease-out both;
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1.14) translate3d(1.5%, 1%, 0);
+  }
+  to {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+.slide-progress {
+  animation: slide-progress var(--slide-ms, 7000ms) linear both;
+  transform-origin: left;
+}
+@keyframes slide-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Continuous ribbons (banner text and photo archive) */
 .marquee {
   display: flex;
   width: max-content;
@@ -167,38 +258,9 @@
   }
 }
 
-/* Hero image settles in slowly */
-.hero-media {
-  animation: hero-settle 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@keyframes hero-settle {
-  from {
-    transform: scale(1.08);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-.fade-up {
-  animation: fade-up 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: var(--delay, 0ms);
-}
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Scroll-snap rail used for School of Ministry cards */
+/* Scroll-snap rail used for the classes cards */
 .rail {
-  /* Align the first card with the page grid; matches .shell padding and max width */
-  --rail-pad: max(1.25rem, calc((100vw - 88rem) / 2 + 1.25rem));
+  --rail-pad: max(1.25rem, calc((100vw - 90rem) / 2 + 1.25rem));
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
@@ -208,19 +270,41 @@
 .rail > * {
   scroll-snap-align: start;
 }
-/* Trailing spacer: flex containers ignore end padding when scrolling */
 .rail::after {
   content: "";
   flex: 0 0 1px;
 }
 @media (min-width: 640px) {
   .rail {
-    --rail-pad: max(2rem, calc((100vw - 88rem) / 2 + 2rem));
+    --rail-pad: max(2rem, calc((100vw - 90rem) / 2 + 2rem));
   }
 }
 @media (min-width: 1024px) {
   .rail {
-    --rail-pad: max(3rem, calc((100vw - 88rem) / 2 + 3rem));
+    --rail-pad: max(3rem, calc((100vw - 90rem) / 2 + 3rem));
+  }
+}
+
+/* Live indicator */
+.live-dot {
+  position: relative;
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1px solid currentColor;
+  animation: live-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes live-ping {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.8);
+    opacity: 0;
   }
 }
 
@@ -234,8 +318,11 @@
     transition: none;
   }
   .marquee,
-  .hero-media,
-  .fade-up {
+  .kenburns,
+  .fade-up,
+  .line-rise,
+  .slide-progress,
+  .live-dot::after {
     animation: none;
   }
 }

@@ -39,19 +39,19 @@ export default function Footer() {
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Image src={logos.light} alt="" width={56} height={56} className="h-14 w-14 object-contain" />
-            <p className="mt-8 max-w-sm font-serif text-display-sm font-light">
-              Pointing people to the life of a <em className="font-normal text-peach">champion.</em>
+            <p className="display mt-8 max-w-sm text-display-md">
+              Pointing people to the life of a <span className="accent text-flame">champion.</span>
             </p>
             <address className="mt-8 not-italic leading-relaxed text-paper/60">
               {church.address.line1}
               <br />
               {church.address.line2}
               <br />
-              <Link href={church.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-peach">
+              <Link href={church.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-flame">
                 {church.phone}
               </Link>
               <br />
-              <Link href={`mailto:${church.email}`} className="hover:text-peach">
+              <Link href={`mailto:${church.email}`} className="hover:text-flame">
                 {church.email}
               </Link>
             </address>
@@ -66,7 +66,7 @@ export default function Footer() {
                     <Link
                       href={l.href}
                       {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="text-paper/80 transition-colors hover:text-peach"
+                      className="text-paper/80 transition-colors hover:text-flame"
                     >
                       {l.label}
                     </Link>
@@ -84,7 +84,7 @@ export default function Footer() {
                 href={church.app.playStore}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 rounded-xl border border-paper/20 px-4 py-3 transition-colors hover:border-peach hover:text-peach"
+                className="flex items-center gap-3 rounded-xl border border-paper/20 px-4 py-3 transition-colors hover:border-flame hover:text-flame"
               >
                 <IoLogoGooglePlaystore className="text-2xl" aria-hidden="true" />
                 <span className="leading-tight">
@@ -110,8 +110,8 @@ export default function Footer() {
             y="96"
             textLength="1000"
             lengthAdjust="spacingAndGlyphs"
-            className="fill-paper/[0.08] font-serif font-light"
-            style={{ fontSize: "120px", letterSpacing: "-0.04em" }}
+            className="display fill-paper/[0.08]"
+            style={{ fontSize: "130px" }}
           >
             The Arena of Champions
           </text>
@@ -128,7 +128,7 @@ export default function Footer() {
             </Link>
             <span className="flex gap-4">
               {SOCIAL.map(({ href, label, Icon }) => (
-                <Link key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="text-lg text-paper/70 hover:text-peach">
+                <Link key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="text-lg text-paper/70 hover:text-flame">
                   <Icon aria-hidden="true" />
                 </Link>
               ))}

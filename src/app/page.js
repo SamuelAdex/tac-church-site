@@ -1,4 +1,5 @@
 import About from "@/components/ui/About";
+import Banner from "@/components/ui/Banner";
 import Bishop from "@/components/ui/Bishop";
 import Events from "@/components/ui/Events";
 import FeaturedEvent from "@/components/ui/FeaturedEvent";
@@ -10,23 +11,27 @@ import Testimonial from "@/components/ui/Testimonial";
 import Training from "@/components/ui/Training";
 import Visit from "@/components/ui/Visit";
 import Watch from "@/components/ui/Watch";
+import Welcome from "@/components/ui/Welcome";
 
 // Re-render hourly so the featured event flips from "Coming up" to "Recently held" on its own.
 export const revalidate = 3600;
 
+// Sections alternate dark / light so every scroll lands on a new scene.
 export default function Home() {
   return (
     <>
       <Header />
       <main>
         <Hero />
+        <Banner />
+        <Welcome />
         <Visit />
         <FeaturedEvent />
         <About />
-        <Bishop />
         <Watch />
-        <Events />
+        <Bishop />
         <Training />
+        <Events />
         <Testimonial />
         <PrayerAndGive />
       </main>

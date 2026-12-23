@@ -47,7 +47,7 @@ const SupportUsButton = ({ setIsPaymentModal }) => {
   return (
     <div className="p-7 md:p-10">
       <p className="eyebrow text-ember">Give</p>
-      <h3 className="mt-3 font-serif text-display-sm font-light">Thank you for sowing.</h3>
+      <h3 className="display mt-3 text-display-sm">Thank you for sowing.</h3>
 
       <div className="mt-8 flex gap-6 border-b border-ink/15" role="tablist">
         {tabs.map((t, i) => (
@@ -58,7 +58,7 @@ const SupportUsButton = ({ setIsPaymentModal }) => {
             aria-selected={tab === i}
             onClick={() => setTab(i)}
             className={`-mb-px border-b-2 pb-3 text-sm font-semibold transition-colors ${
-              tab === i ? "border-ember text-ink" : "border-transparent text-stone hover:text-ink"
+              tab === i ? "border-flame text-ink" : "border-transparent text-stone hover:text-ink"
             }`}
           >
             {t}

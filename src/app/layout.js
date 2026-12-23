@@ -1,6 +1,6 @@
 import "./globals.css";
 import ToastProvider from "@/components/global/Toast";
-import { Fraunces } from "next/font/google";
+import { Archivo, Fraunces } from "next/font/google";
 import localFont from "next/font/local";
 
 const serif = Fraunces({
@@ -8,6 +8,14 @@ const serif = Fraunces({
   style: ["normal", "italic"],
   axes: ["opsz", "SOFT"],
   variable: "--font-serif",
+  display: "swap",
+});
+
+// Condensed caps for headlines (Archivo's width axis, set to 62% in globals.css)
+const display = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -32,7 +40,7 @@ const OG_IMAGE =
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#14110F",
+  themeColor: "#0B0A09",
 };
 
 export const metadata = {
@@ -68,7 +76,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={`${display.variable} ${serif.variable} ${sans.variable}`}>
       <body className="relative antialiased">
         <ToastProvider />
         {children}

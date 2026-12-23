@@ -39,13 +39,13 @@ export default function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-[background-color,color,box-shadow] duration-500 ${
-        solid ? "bg-bone/90 text-ink shadow-[0_1px_0_rgba(20,17,15,0.08)] backdrop-blur-md" : "bg-transparent text-paper"
+        solid ? "bg-ink/85 text-paper shadow-[0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md" : "bg-transparent text-paper"
       }`}
     >
       <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
         <Link href="/" className="relative z-50 flex items-center gap-3" aria-label={`${church.name} — home`}>
           <Image
-            src={solid ? logos.dark : logos.light}
+            src={logos.light}
             alt=""
             width={44}
             height={44}
@@ -53,18 +53,18 @@ export default function Header() {
             priority
           />
           <span className={`hidden leading-none sm:block ${open ? "text-paper" : ""}`}>
-            <span className="block font-serif text-[1.05rem] tracking-tight">The Arena of Champions</span>
-            <span className="eyebrow mt-1 block !text-[0.6rem] opacity-60">Home of Champions</span>
+            <span className="display block text-[1.15rem] leading-[0.9]">The Arena</span>
+            <span className="display block text-[1.15rem] leading-[0.9] text-flame">of Champions</span>
           </span>
         </Link>
 
         <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="text-[0.8rem] font-medium tracking-wide opacity-80 transition-opacity hover:opacity-100">
+            <Link key={item.href} href={item.href} className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] opacity-75 transition-opacity hover:opacity-100">
               {item.label}
             </Link>
           ))}
-          <Link href="/#prayer" className={solid ? "btn-ink !py-2.5" : "btn-peach !py-2.5"}>
+          <Link href="/#prayer" className="btn-flame !py-2.5">
             Prayer request
           </Link>
         </nav>
@@ -105,12 +105,12 @@ export default function Header() {
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className={`flex items-baseline gap-5 border-b border-paper/10 py-4 font-serif text-[2.1rem] font-light leading-none transition-[opacity,transform] duration-700 ease-out-expo ${
+              className={`display flex items-baseline gap-5 border-b border-paper/10 py-4 text-[2.6rem] leading-none transition-[opacity,transform] duration-700 ease-out-expo ${
                 open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
               }`}
               style={{ transitionDelay: open ? `${120 + i * 50}ms` : "0ms" }}
             >
-              <span className="eyebrow tabular text-peach">{String(i + 1).padStart(2, "0")}</span>
+              <span className="eyebrow tabular text-flame">{String(i + 1).padStart(2, "0")}</span>
               {item.label}
             </Link>
           ))}

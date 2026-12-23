@@ -1,58 +1,62 @@
 import Image from "next/image";
 import Reveal from "../elements/Reveal";
-import SectionHead from "../elements/SectionHead";
 import { bishop, photos } from "@/utils/site";
 
 export default function Bishop() {
   return (
-    <section id="bishop" className="overflow-hidden bg-bone py-24 md:py-36">
-      <div className="shell grid gap-16 lg:grid-cols-12 lg:items-end lg:gap-12">
-        <Reveal className="relative lg:col-span-5">
-          <div className="relative mx-auto max-w-md lg:max-w-none">
-            {/* Peach panel sits behind the cut-out portrait; the head breaks out of the top */}
-            <div className="absolute inset-x-0 bottom-0 top-[18%] bg-peach" aria-hidden="true" />
+    <section id="bishop" className="grain relative overflow-hidden bg-ink py-24 text-paper md:py-32">
+      {/* Oversized outline name behind the portrait */}
+      <p
+        aria-hidden="true"
+        className="display text-outline pointer-events-none absolute -left-4 top-10 select-none whitespace-nowrap text-[22vw] leading-none text-paper/[0.07] md:top-6"
+      >
+        Our Father
+      </p>
+
+      <div className="shell relative z-10 grid items-end gap-14 lg:grid-cols-12 lg:gap-12">
+        <Reveal className="relative lg:col-span-6">
+          <div className="relative mx-auto max-w-lg">
+            <div
+              className="absolute inset-x-[8%] bottom-0 top-[22%] rounded-t-full bg-[radial-gradient(circle_at_50%_40%,rgba(255,90,31,0.55),rgba(255,90,31,0.08)_60%,transparent_75%)]"
+              aria-hidden="true"
+            />
             <div className="relative aspect-[373/385]">
               <Image
                 src={photos.bishopPortrait}
                 alt={`${bishop.name}, ${bishop.role} of The Arena of Champions`}
                 fill
                 sizes="(min-width: 1024px) 40vw, 90vw"
-                className="object-contain object-bottom"
+                className="object-contain object-bottom grayscale-[0.25] contrast-[1.05]"
               />
             </div>
-          </div>
-          <div className="mt-4 flex items-baseline justify-between border-t border-ink/15 pt-4">
-            <p className="font-serif text-xl">{bishop.name}</p>
-            <p className="eyebrow text-stone">{bishop.role}</p>
+            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink to-transparent" aria-hidden="true" />
           </div>
         </Reveal>
 
-        <div className="lg:col-span-6 lg:col-start-7 lg:pb-14">
-          <SectionHead
-            index="04"
-            label="Our Bishop"
-            title={
-              <>
-                Our father. Our covering. <em className="font-normal text-ember">Our mentor.</em>
-              </>
-            }
-          />
-          <div className="mt-10 space-y-6 text-lg leading-relaxed text-ink/80">
+        <div className="lg:col-span-6 lg:pb-10">
+          <Reveal>
+            <span className="pill border-paper/20 text-paper/80">Our lead pastor</span>
+          </Reveal>
+          <Reveal as="h2" delay={80} className="display mt-6 text-display-lg">
+            Bishop
+            <br />
+            Moses Anozie
+          </Reveal>
+          <Reveal as="p" delay={140} className="accent mt-4 text-2xl text-flame md:text-3xl">
+            Our father. Our covering. Our mentor.
+          </Reveal>
+          <div className="mt-8 space-y-5 leading-relaxed text-paper/70">
             {bishop.bio.map((p, i) => (
-              <Reveal
-                as="p"
-                key={i}
-                delay={120 + i * 80}
-                className={
-                  i === 0
-                    ? "first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-serif first-letter:text-[4.2rem] first-letter:font-light first-letter:leading-[0.8] first-letter:text-ember"
-                    : ""
-                }
-              >
+              <Reveal as="p" key={i} delay={200 + i * 80}>
                 {p}
               </Reveal>
             ))}
           </div>
+          <Reveal delay={360} className="mt-8 flex items-center gap-4 border-t border-paper/15 pt-6">
+            <span className="eyebrow text-paper/50">{bishop.role}</span>
+            <span className="h-px flex-1 bg-paper/15" />
+            <span className="eyebrow text-paper/50">The Arena of Champions</span>
+          </Reveal>
         </div>
       </div>
     </section>

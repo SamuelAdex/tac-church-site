@@ -8,35 +8,42 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Brand palette. `peach` is the original TAC orange-200, kept for continuity.
         ink: {
-          DEFAULT: "#14110F",
-          soft: "#2A2521",
+          DEFAULT: "#0B0A09",
+          soft: "#171513",
+          line: "#2A2623",
         },
+        paper: "#FAF7F2",
         bone: {
-          DEFAULT: "#F3EEE6",
-          deep: "#E8E0D3",
+          DEFAULT: "#F1ECE4",
+          deep: "#E6DFD4",
         },
-        paper: "#FBF8F3",
+        // Brand accent: a bolder take on the original TAC peach
+        flame: {
+          DEFAULT: "#FF5A1F",
+          deep: "#D9420C",
+        },
         peach: "#FED7AA",
-        ember: "#A9441D",
+        ember: "#A9441D", // accessible orange for small text on light backgrounds
         stone: "#6B635B",
         background: "var(--background)",
         foreground: "var(--foreground)",
       },
       fontFamily: {
+        display: ["var(--font-display)", "Impact", "sans-serif"],
         serif: ["var(--font-serif)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       fontSize: {
-        // Fluid display sizes: min, preferred, max
-        "display-xl": ["clamp(3rem, 7.6vw, 7.75rem)", { lineHeight: "0.95", letterSpacing: "-0.03em" }],
-        "display-lg": ["clamp(2.5rem, 5.4vw, 5.25rem)", { lineHeight: "1", letterSpacing: "-0.025em" }],
-        "display-md": ["clamp(2rem, 3.8vw, 3.5rem)", { lineHeight: "1.05", letterSpacing: "-0.02em" }],
-        "display-sm": ["clamp(1.5rem, 2.4vw, 2.25rem)", { lineHeight: "1.15", letterSpacing: "-0.015em" }],
+        // Condensed display caps
+        "mega": ["clamp(4.4rem, 13vw, 13.5rem)", { lineHeight: "0.84" }],
+        "display-xl": ["clamp(3.25rem, 8.4vw, 8.5rem)", { lineHeight: "0.86" }],
+        "display-lg": ["clamp(2.75rem, 6vw, 6rem)", { lineHeight: "0.88" }],
+        "display-md": ["clamp(2.1rem, 4.2vw, 4rem)", { lineHeight: "0.92" }],
+        "display-sm": ["clamp(1.6rem, 2.6vw, 2.5rem)", { lineHeight: "0.98" }],
       },
       maxWidth: {
-        site: "88rem",
+        site: "90rem",
       },
       transitionTimingFunction: {
         "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",
