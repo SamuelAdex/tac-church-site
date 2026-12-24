@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import Modal from "../elements/Modal";
-import Reveal from "../elements/Reveal";
+import Reveal, { SplitReveal } from "../elements/Reveal";
 import { storeImage } from "@/utils/helpers";
 
 const EMPTY_FORM = { by: "", message: "" };
@@ -121,9 +121,9 @@ export default function Testimonial() {
             <Reveal>
               <span className="pill border-paper/25 text-paper/90">Testimonies</span>
             </Reveal>
-            <Reveal as="h2" delay={80} className="display mt-6 text-display-xl">
+            <SplitReveal as="h2" delay={80} className="display mt-6 text-display-xl">
               What God <span className="accent text-lemon-grad">has done.</span>
-            </Reveal>
+            </SplitReveal>
           </div>
           <Reveal delay={160}>
             <button type="button" onClick={() => setModalOpen(true)} className="btn-lemon">

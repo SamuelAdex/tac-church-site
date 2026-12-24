@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Reveal from "../elements/Reveal";
+import Reveal, { SplitReveal } from "../elements/Reveal";
 import { bishop, photos } from "@/utils/site";
 
 export default function Bishop() {
@@ -37,11 +37,11 @@ export default function Bishop() {
           <Reveal>
             <span className="pill border-paper/20 text-paper/80">Our lead pastor</span>
           </Reveal>
-          <Reveal as="h2" delay={80} className="display mt-6 text-display-lg">
+          <SplitReveal as="h2" delay={80} className="display mt-6 text-display-lg">
             Bishop
             <br />
             Moses Anozie
-          </Reveal>
+          </SplitReveal>
           <Reveal as="p" delay={140} className="accent mt-4 text-2xl text-lemon-grad md:text-3xl">
             Our father. Our covering. Our mentor.
           </Reveal>

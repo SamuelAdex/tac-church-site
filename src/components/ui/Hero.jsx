@@ -1,11 +1,28 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { church, heroSlides, sundaySchedule } from "@/utils/site";
+import dynamic from "next/dynamic";
+import { Component, useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import Magnetic from "@/components/elements/Magnetic";
+import { church, sundaySchedule } from "@/utils/site";
+import { ARENA_READY, useIntroDone } from "@/utils/introSignal";
 
-const SLIDE_MS = 7000;
+// three.js only ever runs in the browser, and only loads once the page is interactive.
+const ArenaScene = dynamic(() => import("@/components/three/ArenaScene"), { ssr: false });
+
+const EASE = [0.16, 1, 0.3, 1];
+
+/** If WebGL is unavailable the hero keeps its static glow instead of crashing. */
+class SceneBoundary extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 /** Works out the next Sunday service (or whether one is on now) in West Africa Time. */
 function getServiceStatus(nowMs) {
@@ -81,114 +98,123 @@ function NextService() {
   );
 }
 
+
+const lineV = {
+  hidden: { y: "105%" },
+  show: { y: "0%", transition: { duration: 1.25, ease: EASE } },
+};
+const letterV = {
+  hidden: { y: "110%", rotate: 8 },
+  show: { y: "0%", rotate: 0, transition: { duration: 1.1, ease: EASE } },
+};
+const fadeV = {
+  hidden: { opacity: 0, y: 24, filter: "blur(10px)" },
+  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 1.1, ease: EASE } },
+};
+
+function Word({ text }) {
+  return (
+    <span className="line-mask" aria-hidden="true">
+      <motion.span className="inline-block" variants={{ show: { transition: { staggerChildren: 0.045 } } }}>
+        {text.split("").map((c, i) => (
+          <motion.span key={i} className="inline-block origin-bottom-left" variants={letterV}>
+            {c}
+          </motion.span>
+        ))}
+      </motion.span>
+    </span>
+  );
+}
+
 export default function Hero() {
-  const [active, setActive] = useState(0);
+  const ref = useRef(null);
+  const introDone = useIntroDone();
+  const [sceneOn, setSceneOn] = useState(false);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -180]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
 
   useEffect(() => {
-    const id = setTimeout(() => setActive((i) => (i + 1) % heroSlides.length), SLIDE_MS);
-    return () => clearTimeout(id);
-  }, [active]);
+    const on = () => setSceneOn(true);
+    window.addEventListener(ARENA_READY, on);
+    return () => window.removeEventListener(ARENA_READY, on);
+  }, []);
 
   return (
-    <section id="top" className="grain relative flex min-h-[100svh] flex-col overflow-hidden bg-ink text-paper">
-      {/* Slides */}
-      <div className="absolute inset-0" aria-hidden="true">
-        {heroSlides.map((s, i) => (
-          <div
-            key={s.src}
-            className={`absolute inset-0 transition-opacity duration-[1400ms] ease-out ${i === active ? "opacity-100" : "opacity-0"}`}
-          >
-            <Image
-              key={i === active ? `on-${active}` : `off-${i}`}
-              src={s.src}
-              alt=""
-              fill
-              priority={i === 0}
-              sizes="100vw"
-              className={`object-cover object-[50%_35%] ${i === active ? "kenburns" : ""}`}
-            />
-          </div>
-        ))}
-        <div className="absolute inset-0 bg-ink/45" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/70" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_100%,rgba(200,240,49,0.2),transparent_55%)]" />
-        {/* Stadium floodlights */}
-        <span className="floodlight left-[-12%] md:left-[-4%]" data-side="left" />
-        <span className="floodlight right-[-12%] md:right-[-4%]" data-side="right" />
-      </div>
+    <section ref={ref} id="top" className="relative flex min-h-[100svh] flex-col overflow-hidden bg-ink text-paper">
+      {/* Static glow: shown while three.js loads, and kept if WebGL is unavailable */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_45%,rgba(200,240,49,0.18),transparent_55%)]" aria-hidden="true" />
 
-      <div className="shell relative z-10 mt-auto pb-8 pt-36">
-        <p className="fade-up">
-          <span className="pill border-paper/20 text-paper/85">Welcome to The Arena of Champions</span>
-        </p>
+      <SceneBoundary>
+        <ArenaScene
+          className={`absolute inset-0 transition-opacity duration-[1500ms] ease-out ${sceneOn ? "opacity-100" : "opacity-0"}`}
+        />
+      </SceneBoundary>
 
-        <h1 className="display mt-7 text-mega">
-          <span className="line-mask">
-            <span className="line-rise" style={{ "--delay": "100ms" }}>
-              Raising
-            </span>
-          </span>
-          <span className="line-mask">
-            <span className="line-rise" style={{ "--delay": "220ms" }}>
-              Champions
-            </span>
-          </span>
-          <span className="line-mask">
-            <span className="accent line-rise block text-[0.42em] leading-[1.05] text-lemon-grad" style={{ "--delay": "360ms" }}>
+      {/* Legibility: darken behind the words, leave the arena bright */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-ink/40" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-ink/75 via-ink/15 to-transparent lg:block" aria-hidden="true" />
+
+      <motion.div
+        style={{ y: textY, opacity: textOpacity }}
+        initial="hidden"
+        animate={introDone ? "show" : "hidden"}
+        variants={{ show: { transition: { staggerChildren: 0.14, delayChildren: 0.9 } } }}
+        className="shell relative z-10 mt-auto pb-10 pt-[46svh] md:pt-36"
+      >
+        <motion.p variants={fadeV}>
+          <span className="pill border-paper/20 bg-ink/30 text-paper/85 backdrop-blur-sm">Welcome to The Arena of Champions</span>
+        </motion.p>
+
+        <h1 className="display mt-7 text-mega" aria-label="Raising Champions for global impact.">
+          <motion.span className="block" variants={{ show: { transition: { staggerChildren: 0.12 } } }}>
+            <Word text="Raising" />
+          </motion.span>
+          <motion.span className="block" variants={{ show: { transition: { staggerChildren: 0.12 } } }}>
+            <Word text="Champions" />
+          </motion.span>
+          <span className="line-mask" aria-hidden="true">
+            <motion.span variants={lineV} className="accent text-lemon-grad block text-[0.42em] leading-[1.05]">
               for global impact.
-            </span>
+            </motion.span>
           </span>
         </h1>
 
         <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="fade-up max-w-md" style={{ "--delay": "500ms" }}>
+          <motion.div variants={fadeV} className="max-w-md">
             <p className="text-lg leading-relaxed text-paper/75">
               The church with a difference — pointing people to the life of a champion. There&rsquo;s a seat for you this Sunday.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href={church.watchLive} target="_blank" rel="noopener noreferrer" className="btn-lemon">
-                Watch live
-              </Link>
-              <Link href="#visit" className="btn-line-light">
-                Plan your visit
-              </Link>
+              <Magnetic>
+                <Link href={church.watchLive} target="_blank" rel="noopener noreferrer" className="btn-lemon">
+                  Watch live
+                </Link>
+              </Magnetic>
+              <Magnetic>
+                <Link href="#visit" className="btn-line-light backdrop-blur-sm">
+                  Plan your visit
+                </Link>
+              </Magnetic>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="fade-up border-t border-paper/15 pt-6 lg:border-0 lg:pt-0" style={{ "--delay": "650ms" }}>
+          <motion.div variants={fadeV} className="border-t border-paper/15 pt-6 lg:border-0 lg:pt-0">
             <NextService />
-          </div>
+          </motion.div>
         </div>
 
-        {/* Slide indicators */}
-        <div className="fade-up mt-12 flex items-center gap-6" style={{ "--delay": "800ms" }}>
-          <div className="flex flex-1 gap-2">
-            {heroSlides.map((s, i) => (
-              <button
-                key={s.src}
-                type="button"
-                onClick={() => setActive(i)}
-                aria-label={`Show photo ${i + 1}: ${s.caption}`}
-                aria-current={i === active}
-                className="group relative h-6 flex-1"
-              >
-                <span className="absolute inset-x-0 top-1/2 h-px bg-paper/20 transition-colors group-hover:bg-paper/40" />
-                {i === active && (
-                  <span
-                    key={active}
-                    className="slide-progress absolute inset-x-0 top-1/2 h-px bg-lemon-grad"
-                    style={{ "--slide-ms": `${SLIDE_MS}ms` }}
-                  />
-                )}
-                {i < active && <span className="absolute inset-x-0 top-1/2 h-px bg-paper/60" />}
-              </button>
-            ))}
-          </div>
-          <p className="eyebrow hidden w-48 text-right text-paper/55 sm:block" aria-live="polite">
-            {heroSlides[active].caption}
-          </p>
-        </div>
-      </div>
+        <motion.div variants={fadeV} className="mt-12 flex items-center gap-4 text-paper/50" aria-hidden="true">
+          <span className="relative h-10 w-px overflow-hidden bg-paper/15">
+            <motion.span
+              className="absolute inset-x-0 top-0 h-1/2 bg-lemon-grad"
+              animate={{ y: ["-100%", "220%"] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </span>
+          <span className="eyebrow">Scroll into the arena</span>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

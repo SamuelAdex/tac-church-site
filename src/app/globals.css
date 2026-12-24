@@ -461,107 +461,17 @@
   }
 }
 
-/* Intro: the arena ignites, then the gates open */
-/* Hidden unless the inline script decided this visit should play it */
+/* Intro overlay (animated by framer-motion in Intro.jsx).
+   Hidden unless the inline script decided this visit should play it, and kept while the gates part. */
 .intro {
   display: none;
-}
-[data-intro="play"] .intro {
-  display: block;
-}
-.intro {
   position: fixed;
   inset: 0;
   z-index: 100;
-  animation: intro-release 0s linear 3.3s forwards;
 }
-@keyframes intro-release {
-  to {
-    visibility: hidden;
-    pointer-events: none;
-  }
-}
-.intro-gate {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 50.5%;
-  background: #0b0a09;
-  animation: intro-gate 0.8s cubic-bezier(0.76, 0, 0.24, 1) 2.55s both;
-}
-.intro-gate[data-gate="top"] {
-  top: 0;
-  --gate-to: -100%;
-}
-.intro-gate[data-gate="bottom"] {
-  bottom: 0;
-  --gate-to: 100%;
-}
-@keyframes intro-gate {
-  to {
-    transform: translateY(var(--gate-to));
-  }
-}
-.intro-stage {
-  animation: intro-stage-out 0.45s ease-in 2.4s both;
-}
-@keyframes intro-stage-out {
-  to {
-    opacity: 0;
-    transform: scale(1.08);
-  }
-}
-.intro-flash {
-  animation: intro-flash 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1.3s both;
-}
-@keyframes intro-flash {
-  0% {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-  35% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-}
-.intro-beam {
-  animation: intro-beam 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.25s both;
-}
-@keyframes intro-beam {
-  from {
-    opacity: 0;
-    transform: rotate(var(--beam-from));
-  }
-  40% {
-    opacity: 1;
-  }
-  to {
-    opacity: 0.6;
-    transform: rotate(var(--beam-to));
-  }
-}
-.intro-letter {
-  display: inline-block;
-  animation: intro-letter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(1250ms + var(--i) * 40ms);
-}
-@keyframes intro-letter {
-  from {
-    opacity: 0;
-    transform: translateY(0.5em) scale(0.9);
-    filter: blur(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-.intro-sub {
-  animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.15s both;
+[data-intro="play"] .intro,
+.intro[data-exiting] {
+  display: block;
 }
 
 /* Step into the Arena: scroll-driven portal (vars set from EnterArena.jsx) */
@@ -631,12 +541,6 @@
   pointer-events: auto;
 }
 
-/* While the intro plays, hold the hero's entrance until the gates open */
-[data-intro="play"] #top .line-rise,
-[data-intro="play"] #top .fade-up {
-  animation-delay: calc(var(--delay, 0ms) + 2750ms);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -657,8 +561,5 @@
   .arena-animate .arena-arc,
   .arena-animate .arena-bar {
     animation: none;
-  }
-  .intro {
-    display: none;
   }
 }

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import Reveal from "../elements/Reveal";
+import Reveal, { SplitReveal } from "../elements/Reveal";
 import { church, featuredEvents } from "@/utils/site";
 
 function pickEvent(now = Date.now()) {
@@ -28,10 +28,10 @@ export default function FeaturedEvent() {
             <Reveal>
               <span className="pill border-ink/15 text-ink/70">{past ? "Recently held" : "Coming up"}</span>
             </Reveal>
-            <Reveal as="h2" delay={80} className="display mt-6 text-display-xl">
+            <SplitReveal as="h2" delay={80} className="display mt-6 text-display-xl">
               {event.title}
               {event.edition && <span className="accent ml-3 accent-mark">{event.edition}</span>}
-            </Reveal>
+            </SplitReveal>
           </div>
           {past && (
             <Reveal delay={160} className="max-w-xs text-stone md:pb-3 md:text-right">

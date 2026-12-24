@@ -2,6 +2,7 @@ import "./globals.css";
 import ToastProvider from "@/components/global/Toast";
 import { Archivo, Fraunces } from "next/font/google";
 import localFont from "next/font/local";
+import SmoothScroll from "@/components/elements/SmoothScroll";
 
 const serif = Fraunces({
   subsets: ["latin"],
@@ -77,7 +78,7 @@ export default function RootLayout({ children }) {
     <html lang="en" suppressHydrationWarning className={`${display.variable} ${serif.variable} ${sans.variable}`}>
       <body className="relative antialiased">
         <ToastProvider />
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { TbBrandFacebook, TbBrandYoutube } from "react-icons/tb";
-import Reveal from "../elements/Reveal";
+import Reveal, { SplitReveal } from "../elements/Reveal";
 import { church, sermon } from "@/utils/site";
 
 export default function Watch() {
@@ -18,9 +18,9 @@ export default function Watch() {
             <Reveal>
               <span className="pill border-ink/15 text-ink/70">Sermons</span>
             </Reveal>
-            <Reveal as="h2" delay={80} className="display mt-6 text-display-xl">
+            <SplitReveal as="h2" delay={80} className="display mt-6 text-display-xl">
               Watch. Listen. <span className="accent accent-mark">Grow.</span>
-            </Reveal>
+            </SplitReveal>
           </div>
           <Reveal delay={160} className="lg:col-span-4 lg:col-start-9 lg:pb-3">
             <p className="text-lg leading-relaxed text-stone">

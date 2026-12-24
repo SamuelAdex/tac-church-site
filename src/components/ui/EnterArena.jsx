@@ -3,12 +3,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import ArenaMark from "@/components/elements/ArenaMark";
 import { photos } from "@/utils/site";
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const ease = (t) => 1 - Math.pow(1 - t, 3);
 const range = (p, a, b) => clamp((p - a) / (b - a));
+
+function apply(el, p) {
+  const s = el.style;
+  s.setProperty("--rise", ease(range(p, 0.02, 0.26)).toFixed(4));
+  for (let i = 0; i < 4; i++) s.setProperty(`--b${i}`, ease(range(p, 0.04 + i * 0.05, 0.2 + i * 0.05)).toFixed(4));
+  s.setProperty("--open", ease(range(p, 0.24, 0.72)).toFixed(4));
+  s.setProperty("--final", ease(range(p, 0.68, 0.9)).toFixed(4));
+  el.dataset.final = p > 0.75 ? "on" : "off";
+}
 
 /**
  * "Step into the Arena": a sticky scroll scene. The logo's ring becomes a portal
@@ -18,51 +28,26 @@ const range = (p, a, b) => clamp((p - a) / (b - a));
 export default function EnterArena() {
   const ref = useRef(null);
 
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  // A spring between the scrollbar and the scene gives it weight: it eases into each position.
+  const smooth = useSpring(scrollYProgress, { stiffness: 80, damping: 22, mass: 0.5 });
+
+  const set = (p) => {
+    const el = ref.current;
+    if (!el || el.dataset.static) return;
+    apply(el, p);
+  };
+  useMotionValueEvent(smooth, "change", set);
+
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-
-    const set = (p) => {
-      const s = el.style;
-      s.setProperty("--rise", ease(range(p, 0.02, 0.26)).toFixed(4));
-      for (let i = 0; i < 4; i++) s.setProperty(`--b${i}`, ease(range(p, 0.04 + i * 0.05, 0.2 + i * 0.05)).toFixed(4));
-      s.setProperty("--open", ease(range(p, 0.24, 0.72)).toFixed(4));
-      s.setProperty("--final", ease(range(p, 0.68, 0.9)).toFixed(4));
-      el.dataset.final = p > 0.75 ? "on" : "off";
-    };
-
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      apply(el, 1);
       el.dataset.static = "true";
-      set(1);
-      return;
+    } else {
+      apply(el, smooth.get());
     }
-
-    let frame = 0;
-    let visible = false;
-    const update = () => {
-      frame = 0;
-      const r = el.getBoundingClientRect();
-      const travel = r.height - window.innerHeight;
-      set(travel > 0 ? clamp(-r.top / travel) : 1);
-    };
-    const onScroll = () => {
-      if (visible && !frame) frame = requestAnimationFrame(update);
-    };
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible) onScroll();
-    });
-    io.observe(el);
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
+  }, [smooth]);
 
   return (
     <section ref={ref} className="enter-arena relative h-[320vh] bg-ink text-paper" aria-labelledby="enter-arena-title">

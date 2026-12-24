@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import Reveal from "../elements/Reveal";
+import Reveal, { SplitReveal } from "../elements/Reveal";
+import Tilt from "../elements/Tilt";
 import { welcomeCards } from "@/utils/site";
 
 export default function Welcome() {
@@ -12,9 +13,9 @@ export default function Welcome() {
             <Reveal>
               <span className="pill border-ink/15 text-ink/70">Welcome to TAC</span>
             </Reveal>
-            <Reveal as="h2" delay={80} className="display mt-6 text-display-xl">
+            <SplitReveal as="h2" delay={80} className="display mt-6 text-display-xl">
               Welcome <span className="accent accent-mark">home.</span>
-            </Reveal>
+            </SplitReveal>
           </div>
           <Reveal as="p" delay={160} className="max-w-md text-lg leading-relaxed text-stone lg:col-span-4 lg:col-start-9 lg:pb-3">
             Whether it&rsquo;s your first Sunday or your fiftieth, you belong here. Find your way in — learn who we are,
@@ -25,6 +26,7 @@ export default function Welcome() {
         <ul className="mt-14 grid gap-4 md:grid-cols-3 md:gap-5">
           {welcomeCards.map((c, i) => (
             <Reveal as="li" key={c.title} delay={i * 100}>
+              <Tilt>
               <Link href={c.href} className="group relative block aspect-[4/5] overflow-hidden bg-ink text-paper md:aspect-[3/4]">
                 <Image
                   src={c.image}
@@ -50,6 +52,7 @@ export default function Welcome() {
                   Learn more
                 </span>
               </Link>
+              </Tilt>
             </Reveal>
           ))}
         </ul>

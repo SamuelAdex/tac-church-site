@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import Reveal from "../elements/Reveal";
+import Reveal, { SplitReveal } from "../elements/Reveal";
 import { mission, photos, vision } from "@/utils/site";
 
 export default function About() {
@@ -17,9 +17,9 @@ export default function About() {
         <Reveal>
           <span className="pill border-paper/20 text-paper/85">Who we are</span>
         </Reveal>
-        <Reveal as="h2" delay={80} className="display mt-6 max-w-[12ch] text-display-xl">
+        <SplitReveal as="h2" delay={80} className="display mt-6 max-w-[12ch] text-display-xl">
           The church with a <span className="accent text-lemon-grad">difference.</span>
-        </Reveal>
+        </SplitReveal>
 
         <div className="mt-14 grid gap-10 border-t border-paper/15 pt-10 lg:grid-cols-12">
           <Reveal delay={140} className="lg:col-span-6">

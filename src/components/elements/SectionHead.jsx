@@ -1,4 +1,4 @@
-import Reveal from "./Reveal";
+import Reveal, { SplitReveal } from "./Reveal";
 
 /**
  * Pill badge + condensed display heading (+ optional intro).
@@ -19,13 +19,12 @@ export default function SectionHead({ label, title, intro, tone = "dark", align 
         </Reveal>
       )}
       {title && (
-        <Reveal
-          as="h2"
+        <SplitReveal
           delay={80}
           className={`display mt-6 ${sizes[size]} text-balance ${centered ? "mx-auto max-w-[16ch]" : "max-w-[15ch]"}`}
         >
           {title}
-        </Reveal>
+        </SplitReveal>
       )}
       {intro && (
         <Reveal as="p" delay={160} className={`mt-6 max-w-xl text-lg leading-relaxed text-pretty ${muted} ${centered ? "mx-auto" : ""}`}>
