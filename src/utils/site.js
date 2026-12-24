@@ -114,8 +114,8 @@ export const unifiedServices = {
   note: "On special Sundays — our mid-year and end-of-year thanksgiving, and the grand finale of our programmes — we gather as two unified services of about two hours each.",
 };
 
-// Featured events. The homepage shows the next one that hasn't happened yet;
-// if none are upcoming it shows the most recent one, labelled as past.
+// Events now come from the dashboard (/admin). This one was here before it, and shows as
+// "Recently held" until a newer event takes over.
 export const featuredEvents = [
   {
     title: "The Lyrics Amplified",

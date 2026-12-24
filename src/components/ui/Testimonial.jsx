@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import Modal from "../elements/Modal";
 import Reveal, { SplitReveal } from "../elements/Reveal";
-import { storeImage } from "@/utils/helpers";
+import { IMAGE_ACCEPT, isCloudinaryUrl, storeImage } from "@/utils/helpers";
 
 const EMPTY_FORM = { by: "", message: "" };
 
@@ -174,7 +174,7 @@ export default function Testimonial() {
                   {current.message}
                 </blockquote>
                 <figcaption className="mt-10 flex items-center gap-4">
-                  {current.fileLink && (
+                  {isCloudinaryUrl(current.fileLink) && (
                     <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-paper/10">
                       <Image src={https(current.fileLink)} alt="" fill sizes="56px" className="object-cover" />
                     </span>
@@ -271,7 +271,7 @@ export default function Testimonial() {
                   ) : (
                     "Add a photo (optional)"
                   )}
-                  <input type="file" accept="image/jpeg,image/png,image/gif" className="sr-only" onChange={onPhoto} disabled={uploading} />
+                  <input type="file" accept={IMAGE_ACCEPT} className="sr-only" onChange={onPhoto} disabled={uploading} />
                 </label>
               )}
             </div>

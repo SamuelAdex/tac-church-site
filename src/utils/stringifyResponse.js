@@ -1,5 +1,3 @@
-import { data } from "autoprefixer";
-
 export const jsonRes = (data) => {
   return JSON.stringify(data);
 };

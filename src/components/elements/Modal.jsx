@@ -26,6 +26,7 @@ const Modal = ({ children, isOpen, onCloseModal, label = "Dialog", panelClassNam
 
   return (
     <div
+      data-lenis-prevent // the paused smooth scroller would otherwise block scrolling inside long forms
       className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-ink/70 p-4 backdrop-blur-sm"
       onMouseDown={(e) => e.target === e.currentTarget && onCloseModal()}
     >

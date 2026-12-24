@@ -1,28 +1,14 @@
-import mongoose, { Schema, model, models } from "mongoose";
+import mongoose, { Schema } from "mongoose";
 
-const TestimonySchema = new mongoose.Schema({
-  by:{
-    type: String,
-    required: true
+const TestimonySchema = new Schema(
+  {
+    by: { type: String, required: true },
+    message: { type: String, required: true },
+    fileLink: String,
+    filePublicId: String,
+    hidden: { type: Boolean, default: false }, // taken off the website from the dashboard
   },
-  message:{
-    type: String,
-    required: true
-  },
-  fileLink: {
-      type: String,
-  },
-  filePublicId: {
-      type: String,
-  },
-}, {timestamps: true})
+  { timestamps: true }
+);
 
-TestimonySchema.pre("save", async function (next) {
-  console.log("testing save");
-  next();
-});
-
-const Testimony =
-  models?.Testimony || model("Testimony", TestimonySchema);
-
-export default Testimony;
+export default mongoose.models?.Testimony || mongoose.model("Testimony", TestimonySchema);
