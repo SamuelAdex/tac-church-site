@@ -8,7 +8,7 @@ import { useEffect } from "react";
 export default function SmoothScroll({ children }) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ lerp: 0.09, anchors: { offset: -72 } });
+    const lenis = new Lenis({ lerp: 0.09, anchors: true });
     let id = requestAnimationFrame(function raf(t) {
       lenis.raf(t);
       id = requestAnimationFrame(raf);

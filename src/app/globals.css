@@ -378,89 +378,6 @@
   }
 }
 
-/* ───────────── Arena motion ───────────── */
-
-/* Stadium floodlights sweeping over the hero */
-.floodlight {
-  position: absolute;
-  top: -25%;
-  width: 38vw;
-  height: 150%;
-  background: linear-gradient(180deg, rgba(236, 255, 143, 0.3) 0%, rgba(200, 240, 49, 0.08) 45%, transparent 78%);
-  clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
-  transform-origin: 50% 0;
-  mix-blend-mode: screen;
-  filter: blur(8px);
-  pointer-events: none;
-  animation: floodlight-sway 11s ease-in-out infinite alternate;
-}
-.floodlight[data-side="right"] {
-  animation-direction: alternate-reverse;
-  animation-duration: 13s;
-}
-@keyframes floodlight-sway {
-  from {
-    transform: rotate(-16deg);
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 1;
-  }
-  to {
-    transform: rotate(12deg);
-    opacity: 0.7;
-  }
-}
-
-/* The logo mark: ring draws, horizon sweeps, pillars rise */
-.arena-ring,
-.arena-arc {
-  stroke-dasharray: 1 1;
-}
-.arena-bar {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-}
-.arena-ring {
-  stroke-dasharray: 1.15 1.15;
-}
-.arena-animate .arena-ring {
-  animation: arena-draw-ring 1s cubic-bezier(0.65, 0, 0.35, 1) both;
-  animation-delay: var(--d-ring, 0ms);
-}
-.arena-animate .arena-arc {
-  animation: arena-draw 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
-  animation-delay: var(--d-arc, 350ms);
-}
-.arena-animate .arena-bar {
-  animation: arena-rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--d-bars, 650ms) + var(--i) * 110ms);
-}
-@keyframes arena-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes arena-draw-ring {
-  from {
-    stroke-dashoffset: 1.15;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes arena-rise {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-
 /* Intro overlay (animated by framer-motion in Intro.jsx).
    Hidden unless the inline script decided this visit should play it, and kept while the gates part. */
 .intro {
@@ -472,73 +389,6 @@
 [data-intro="play"] .intro,
 .intro[data-exiting] {
   display: block;
-}
-
-/* Step into the Arena: scroll-driven portal (vars set from EnterArena.jsx) */
-.enter-arena {
-  --r: calc(19vmin + var(--open, 0) * 85vmax);
-}
-.enter-arena[data-static] {
-  height: auto;
-}
-.arena-portal {
-  clip-path: circle(var(--r) at 50% 50%);
-}
-.arena-portal-img {
-  transform: scale(calc(1.35 - var(--open, 0) * 0.35));
-}
-.arena-portal-dim {
-  opacity: calc(0.35 + var(--final, 0) * 0.65);
-}
-.arena-rim {
-  width: calc(var(--r) * 2);
-  height: calc(var(--r) * 2);
-  transform: translate(-50%, -50%);
-  border: 3px solid #c8f031;
-  box-shadow:
-    0 0 0 1px rgba(236, 255, 143, 0.4),
-    0 0 40px 4px rgba(200, 240, 49, 0.55),
-    inset 0 0 40px 4px rgba(200, 240, 49, 0.35);
-  opacity: calc(var(--rise, 0) * (1 - var(--open, 0) * 1.25));
-}
-.arena-portal-mark {
-  width: calc(var(--r) * 2.1);
-  height: calc(var(--r) * 2.1);
-  transform: translate(-50%, -50%);
-  opacity: calc(1 - var(--open, 0) * 2.2);
-  filter: drop-shadow(0 0 18px rgba(200, 240, 49, 0.6));
-}
-.arena-portal-mark .arena-arc {
-  stroke-dashoffset: calc(1 - var(--rise, 0));
-}
-.arena-word {
-  display: block;
-  opacity: calc(var(--rise, 0) * (1 - var(--open, 0) * 1.5));
-}
-.arena-word-l {
-  transform: translateY(calc((1 - var(--rise, 0)) * 30px + var(--open, 0) * -45vh));
-}
-.arena-word-r {
-  transform: translateY(calc((1 - var(--rise, 0)) * -30px + var(--open, 0) * 45vh));
-}
-@media (min-width: 768px) {
-  .arena-word-l {
-    transform: translateX(calc((1 - var(--rise, 0)) * 60px + var(--open, 0) * -55vw));
-  }
-  .arena-word-r {
-    transform: translateX(calc((1 - var(--rise, 0)) * -60px + var(--open, 0) * 55vw));
-  }
-}
-.arena-kicker {
-  opacity: calc(1 - var(--rise, 0) * 1.4);
-}
-.arena-final {
-  opacity: var(--final, 0);
-  transform: translateY(calc((1 - var(--final, 0)) * 48px));
-  pointer-events: none;
-}
-.enter-arena[data-final="on"] .arena-final {
-  pointer-events: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -555,11 +405,7 @@
   .fade-up,
   .line-rise,
   .slide-progress,
-  .live-dot::after,
-  .floodlight,
-  .arena-animate .arena-ring,
-  .arena-animate .arena-arc,
-  .arena-animate .arena-bar {
+  .live-dot::after {
     animation: none;
   }
 }

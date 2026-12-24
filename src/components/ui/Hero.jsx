@@ -3,9 +3,10 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { Component, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Magnetic from "@/components/elements/Magnetic";
-import { church, sundaySchedule } from "@/utils/site";
+import { church, cld, photos, sundaySchedule } from "@/utils/site";
 import { ARENA_READY, useIntroDone } from "@/utils/introSignal";
 
 // three.js only ever runs in the browser, and only loads once the page is interactive.
@@ -13,14 +14,23 @@ const ArenaScene = dynamic(() => import("@/components/three/ArenaScene"), { ssr:
 
 const EASE = [0.16, 1, 0.3, 1];
 
-/** If WebGL is unavailable the hero keeps its static glow instead of crashing. */
+// Shown on the arena's big screens
+const SCREENS = [
+  cld("v1748796521/FB_IMG_1748600940909_rdtzlu.jpg", { trim: 0.2, w: 1024 }),
+  cld("v1748796492/FB_IMG_1748600278734_sgh3uj.jpg", { trim: 0.2, w: 1024 }),
+];
+
+/** If WebGL is unavailable the hero shows a real photo of the house instead of crashing. */
 class SceneBoundary extends Component {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
   }
+  componentDidCatch() {
+    window.dispatchEvent(new Event(ARENA_READY)); // don't keep the intro waiting
+  }
   render() {
-    return this.state.failed ? null : this.props.children;
+    return this.state.failed ? <Image src={photos.worshipWide} alt="" fill sizes="100vw" className="object-cover" /> : this.props.children;
   }
 }
 
@@ -126,13 +136,31 @@ function Word({ text }) {
   );
 }
 
+/** A caption that holds for one stretch of the walk. Hidden ones can't be clicked or tabbed to. */
+function Beat({ progress, at, className = "", children }) {
+  const [a, b, c, d] = at;
+  const opacity = useTransform(progress, [a, b, c, d], [0, 1, 1, d > 1 ? 1 : 0]);
+  const y = useTransform(progress, [a, b, c, d], [50, 0, 0, d > 1 ? 0 : -50]);
+  const visibility = useTransform(opacity, (o) => (o < 0.02 ? "hidden" : "visible"));
+  return (
+    <motion.div style={{ opacity, y, visibility }} className={`absolute inset-x-0 z-10 motion-reduce:hidden ${className}`}>
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * The Walk-Out. The section is a tall scroll track with the arena pinned inside it:
+ * tunnel and headline → out into the crowd → the place on the stage that is yours.
+ */
 export default function Hero() {
   const ref = useRef(null);
   const introDone = useIntroDone();
   const [sceneOn, setSceneOn] = useState(false);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const textY = useTransform(scrollYProgress, [0, 1], [0, -180]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const textY = useTransform(scrollYProgress, [0, 0.16], [0, -90]);
+  const textOpacity = useTransform(scrollYProgress, [0.02, 0.15], [1, 0]);
+  const textVisibility = useTransform(textOpacity, (o) => (o < 0.02 ? "hidden" : "visible"));
 
   useEffect(() => {
     const on = () => setSceneOn(true);
@@ -141,80 +169,113 @@ export default function Hero() {
   }, []);
 
   return (
-    <section ref={ref} id="top" className="relative flex min-h-[100svh] flex-col overflow-hidden bg-ink text-paper">
-      {/* Static glow: shown while three.js loads, and kept if WebGL is unavailable */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_45%,rgba(200,240,49,0.18),transparent_55%)]" aria-hidden="true" />
+    <section ref={ref} id="top" className="relative h-[380vh] bg-ink text-paper motion-reduce:h-auto">
+      <div className="sticky top-0 h-[100svh] min-h-[36rem] overflow-hidden">
+        {/* Light at the end of the tunnel, while three.js loads */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,rgba(255,214,163,0.22),transparent_45%)]" aria-hidden="true" />
 
-      <SceneBoundary>
-        <ArenaScene
-          className={`absolute inset-0 transition-opacity duration-[1500ms] ease-out ${sceneOn ? "opacity-100" : "opacity-0"}`}
-        />
-      </SceneBoundary>
+        <SceneBoundary>
+          <ArenaScene
+            progress={scrollYProgress}
+            screens={SCREENS}
+            className={`absolute inset-0 transition-opacity duration-[900ms] ease-out ${sceneOn ? "opacity-100" : "opacity-0"}`}
+          />
+        </SceneBoundary>
 
-      {/* Legibility: darken behind the words, leave the arena bright */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-ink/40" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-ink/75 via-ink/15 to-transparent lg:block" aria-hidden="true" />
+        {/* Legibility: darken under the words only */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-ink via-ink/55 to-transparent" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ink/70 to-transparent" aria-hidden="true" />
 
-      <motion.div
-        style={{ y: textY, opacity: textOpacity }}
-        initial="hidden"
-        animate={introDone ? "show" : "hidden"}
-        variants={{ show: { transition: { staggerChildren: 0.14, delayChildren: 0.9 } } }}
-        className="shell relative z-10 mt-auto pb-10 pt-[46svh] md:pt-36"
-      >
-        <motion.p variants={fadeV}>
-          <span className="pill border-paper/20 bg-ink/30 text-paper/85 backdrop-blur-sm">Welcome to The Arena of Champions</span>
-        </motion.p>
+        {/* 1. In the tunnel */}
+        <motion.div
+          style={{ y: textY, opacity: textOpacity, visibility: textVisibility }}
+          className="absolute inset-x-0 bottom-0 z-10 motion-reduce:!visible motion-reduce:!transform-none motion-reduce:!opacity-100"
+        >
+          <motion.div
+            initial="hidden"
+            animate={introDone ? "show" : "hidden"}
+            variants={{ show: { transition: { staggerChildren: 0.14, delayChildren: 1.5 } } }}
+            className="shell pb-8 md:pb-10"
+          >
+            <motion.p variants={fadeV} className="eyebrow text-center text-paper/80">
+              Welcome to The Arena of Champions
+            </motion.p>
 
-        <h1 className="display mt-7 text-mega" aria-label="Raising Champions for global impact.">
-          <motion.span className="block" variants={{ show: { transition: { staggerChildren: 0.12 } } }}>
-            <Word text="Raising" />
-          </motion.span>
-          <motion.span className="block" variants={{ show: { transition: { staggerChildren: 0.12 } } }}>
-            <Word text="Champions" />
-          </motion.span>
-          <span className="line-mask" aria-hidden="true">
-            <motion.span variants={lineV} className="accent text-lemon-grad block text-[0.42em] leading-[1.05]">
-              for global impact.
-            </motion.span>
-          </span>
-        </h1>
+            <h1
+              className="display mt-4 text-center whitespace-nowrap text-[clamp(3.6rem,20vw,9rem)] leading-[0.84] md:text-[clamp(5rem,11.6vw,12.5rem)]"
+              aria-label="Raising Champions for global impact."
+            >
+              <span className="flex flex-col items-center justify-center md:flex-row md:gap-[0.2em]">
+                <motion.span className="block" variants={{ show: { transition: { staggerChildren: 0.12 } } }}>
+                  <Word text="Raising" />
+                </motion.span>
+                <motion.span className="block" variants={{ show: { transition: { staggerChildren: 0.12 } } }}>
+                  <Word text="Champions" />
+                </motion.span>
+              </span>
+              <span className="line-mask !mb-[-0.06em]" aria-hidden="true">
+                <motion.span variants={lineV} className="accent text-lemon-grad block pb-[0.22em] text-[0.4em] leading-[1.1]">
+                  for global impact.
+                </motion.span>
+              </span>
+            </h1>
 
-        <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <motion.div variants={fadeV} className="max-w-md">
-            <p className="text-lg leading-relaxed text-paper/75">
-              The church with a difference — pointing people to the life of a champion. There&rsquo;s a seat for you this Sunday.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Magnetic>
-                <Link href={church.watchLive} target="_blank" rel="noopener noreferrer" className="btn-lemon">
-                  Watch live
-                </Link>
-              </Magnetic>
-              <Magnetic>
-                <Link href="#visit" className="btn-line-light backdrop-blur-sm">
-                  Plan your visit
-                </Link>
-              </Magnetic>
-            </div>
+            <motion.div variants={fadeV} className="mt-6 flex flex-col items-center gap-6 md:mt-4 md:flex-row md:items-end md:justify-between">
+              <div className="flex flex-wrap justify-center gap-3">
+                <Magnetic>
+                  <Link href={church.watchLive} target="_blank" rel="noopener noreferrer" className="btn-lemon">
+                    Watch live
+                  </Link>
+                </Magnetic>
+                <Magnetic>
+                  <Link href="#visit" className="btn-line-light backdrop-blur-sm">
+                    Plan your visit
+                  </Link>
+                </Magnetic>
+              </div>
+              <p className="eyebrow hidden items-center gap-3 text-paper/70 motion-reduce:!hidden lg:flex" aria-hidden="true">
+                <span className="relative h-8 w-px overflow-hidden bg-paper/20">
+                  <motion.span
+                    className="absolute inset-x-0 top-0 h-1/2 bg-lemon"
+                    animate={{ y: ["-100%", "220%"] }}
+                    transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                  />
+                </span>
+                Scroll to walk out
+              </p>
+              <NextService />
+            </motion.div>
           </motion.div>
-
-          <motion.div variants={fadeV} className="border-t border-paper/15 pt-6 lg:border-0 lg:pt-0">
-            <NextService />
-          </motion.div>
-        </div>
-
-        <motion.div variants={fadeV} className="mt-12 flex items-center gap-4 text-paper/50" aria-hidden="true">
-          <span className="relative h-10 w-px overflow-hidden bg-paper/15">
-            <motion.span
-              className="absolute inset-x-0 top-0 h-1/2 bg-lemon-grad"
-              animate={{ y: ["-100%", "220%"] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </span>
-          <span className="eyebrow">Scroll into the arena</span>
         </motion.div>
-      </motion.div>
+
+        {/* 2. Out into the crowd */}
+        <Beat progress={scrollYProgress} at={[0.38, 0.46, 0.6, 0.68]} className="bottom-0">
+          <div className="shell pb-14 md:pb-16">
+            <p className="display text-display-xl">
+              You don&rsquo;t walk <span className="accent text-lemon-grad">alone.</span>
+            </p>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-paper/85">
+              &ldquo;We are surrounded by so great a cloud of witnesses.&rdquo;
+              <span className="eyebrow mt-2 block text-paper/60">Hebrews 12:1</span>
+            </p>
+          </div>
+        </Beat>
+
+        {/* 3. The place on the stage */}
+        <Beat progress={scrollYProgress} at={[0.8, 0.9, 1, 1.01]} className="bottom-0">
+          <div className="shell flex flex-col gap-7 pb-14 md:flex-row md:items-end md:justify-between md:pb-16">
+            <h2 className="display text-display-xl">
+              There&rsquo;s a place
+              <span className="block">
+                for you <span className="accent text-lemon-grad">this Sunday.</span>
+              </span>
+            </h2>
+            <Link href="#visit" className="btn-lemon shrink-0 self-start md:mb-3 md:self-auto">
+              Take your place
+            </Link>
+          </div>
+        </Beat>
+      </div>
     </section>
   );
 }

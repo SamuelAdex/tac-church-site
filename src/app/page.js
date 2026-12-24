@@ -3,7 +3,6 @@ import Banner from "@/components/ui/Banner";
 import Bishop from "@/components/ui/Bishop";
 import Events from "@/components/ui/Events";
 import FeaturedEvent from "@/components/ui/FeaturedEvent";
-import EnterArena from "@/components/ui/EnterArena";
 import Footer from "@/components/ui/Footer";
 import Header from "@/components/ui/Header";
 import Hero from "@/components/ui/Hero";
@@ -27,7 +26,6 @@ export default function Home() {
       <main>
         <Hero />
         <Banner />
-        <EnterArena />
         <Welcome />
         <Visit />
         <FeaturedEvent />
