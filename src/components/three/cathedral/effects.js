@@ -92,6 +92,20 @@ export class VolumetricLight extends Effect {
   }
 }
 
+/*
+ * Phones skip the effect passes, which cost them more than the whole model. The same film curve and
+ * an everyday version of the colour grade run as each surface is drawn instead.
+ */
+THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace(
+  "vec3 CustomToneMapping( vec3 color ) { return color; }",
+  /* glsl */ `vec3 CustomToneMapping( vec3 color ) {
+    vec3 c = ACESFilmicToneMapping(color);
+    c *= mix(vec3(0.92, 0.98, 1.14), vec3(1.07, 1.0, 0.89), smoothstep(0.03, 0.55, dot(c, vec3(0.2126, 0.7152, 0.0722))));
+    c = 0.18 * pow(max(c, vec3(0.0001)) / 0.18, vec3(1.1));
+    return clamp(mix(vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), c, 1.05), 0.0, 1.0);
+  }`
+);
+
 /** Colour grading: one tint for the shadows, one for the highlights, then contrast and saturation. */
 export const GRADES = {
   day: { shadow: [0.9, 0.99, 1.16], light: [1.07, 1.0, 0.88], contrast: 1.12, saturation: 1.02 },

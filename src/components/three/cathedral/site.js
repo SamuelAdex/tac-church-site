@@ -189,7 +189,7 @@ function parking(light) {
         }
         bays.push({ p: [x - 1.37, 0.03, z] });
         const full = 0.72 - (d - 114) / 260;
-        if (rnd() < full * (light ? 0.7 : 1)) {
+        if (rnd() < full * (light ? 0.5 : 1)) {
           cars.push({ p: [x + (rnd() - 0.5) * 0.3, 0, z], turn: (rnd() < 0.5 ? 0 : Math.PI) + (rnd() - 0.5) * 0.05, color: CAR_COLORS[Math.floor(rnd() * CAR_COLORS.length)] });
         }
       }
@@ -206,7 +206,7 @@ function neighbourhood(light) {
   const roofs = [];
   const lights = [];
   const trees = [];
-  const step = light ? 30 : 24;
+  const step = light ? 34 : 24;
   for (let gx = -700; gx <= 700; gx += step) {
     for (let gz = -700; gz <= 700; gz += step) {
       const x = gx + (rnd() - 0.5) * 8;
@@ -222,7 +222,7 @@ function neighbourhood(light) {
         roofs.push({ p: [x, -0.5, z], turn, s: [s[0], s[1], s[2]], color: ROOFS[Math.floor(rnd() * ROOFS.length)] });
         if (rnd() < 0.75) lights.push({ p: [x, s[1] * 0.4, z], turn, s: [s[0] * 0.5, 1.1, s[2] + 0.2] });
       }
-      const n = m > 480 ? 3 : 1;
+      const n = m > 480 ? (light ? 2 : 3) : 1;
       for (let i = 0; i < n; i++) {
         const tx = x + step * (0.35 + rnd() * 0.4);
         const tz = z + step * (0.35 + rnd() * 0.4);
@@ -341,7 +341,7 @@ const paved = (a, r) => !KEEP_OFF.some(([a0, a1, r0, r1]) => a > a0 && a < a1 &&
 function strollers(mats, light) {
   const rnd = seeded(17);
   const walkers = [];
-  const wanted = light ? 90 : 190;
+  const wanted = light ? 60 : 190;
   for (let tries = 0; walkers.length < wanted && tries < 6000; tries++) {
     // Mostly heading to and from the doors
     const a = -44 + rnd() * 66;

@@ -8,7 +8,8 @@ export function buildSky(sun) {
     uniforms: { uSun: { value: sun.clone().normalize() }, uNight: { value: 0 }, uTime: { value: 0 } },
     vertexShader: `
       varying vec3 vD;
-      void main() { vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      void main() { vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        gl_Position.z = gl_Position.w * 0.999999; }`,
     fragmentShader: `
       uniform vec3 uSun; uniform float uNight; uniform float uTime; varying vec3 vD;
       float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -32,10 +33,12 @@ export function buildSky(sun) {
         float star = step(0.988, hash(floor(g))) * smoothstep(0.32, 0.0, length(fract(g) - 0.5)) * smoothstep(0.05, 0.4, h);
         night += star * (1.0 - cloud) * 0.8;
         gl_FragColor = vec4(mix(day, night, uNight), 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
       }`,
   });
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(1500, 32, 20), mat);
   mesh.frustumCulled = false;
-  mesh.renderOrder = -1;
+  mesh.renderOrder = 1; // after everything solid, so only the sky you can see is worked out
   return mesh;
 }

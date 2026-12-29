@@ -72,6 +72,14 @@ export class Mirror {
     REFLECT.uMirrorOn.value = 1;
   }
 
+  /** Run `compile` as if drawing into the reflection, which needs its own versions of the shaders. */
+  prepare(gl, compile) {
+    const before = gl.getRenderTarget();
+    gl.setRenderTarget(this.target);
+    compile();
+    gl.setRenderTarget(before);
+  }
+
   off() {
     REFLECT.uMirrorOn.value = 0;
     REFLECT.uMirror.value = this.empty;

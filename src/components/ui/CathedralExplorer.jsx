@@ -33,7 +33,8 @@ class SceneBoundary extends Component {
   }
 }
 
-const glass = "border border-paper/15 bg-ink/70 text-paper backdrop-blur-md";
+// Blurring over a moving picture is slow on phones, so they get a darker plain panel
+const glass = "border border-paper/15 bg-ink/80 text-paper md:bg-ink/70 md:backdrop-blur-md";
 
 export default function CathedralExplorer() {
   const [index, setIndex] = useState(null); // set once the address has been read
@@ -78,7 +79,7 @@ export default function CathedralExplorer() {
       <div className="absolute inset-0" role="img" aria-label={`3D model of the cathedral. Now showing: ${stop.title}. ${stop.text}`}>
         {index !== null && (
           <SceneBoundary onFail={() => (setFailed(true), setReady(true))}>
-            <CathedralScene stopId={stop.id} night={night} screens={SCREENS} pins={pins} zoom={zoom} onReady={onReady} onFade={setFading} />
+            <CathedralScene stopId={stop.id} night={night} screens={SCREENS} pins={pins} zoom={zoom} paused={giveOpen} onReady={onReady} onFade={setFading} />
           </SceneBoundary>
         )}
       </div>
@@ -102,7 +103,12 @@ export default function CathedralExplorer() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-96 bg-gradient-to-t from-ink/95 via-ink/60 to-transparent md:h-72 md:from-ink/85 md:via-ink/35" />
       <div className="pointer-events-none absolute bottom-0 left-0 h-[26rem] w-[44rem] max-w-full bg-[radial-gradient(ellipse_at_0%_100%,rgba(11,10,9,0.8),transparent_70%)]" />
 
-      <div className={`pointer-events-none absolute inset-0 bg-ink transition-opacity duration-[400ms] ${fading ? "opacity-100" : "opacity-0"}`} />
+      <div className={`pointer-events-none absolute inset-0 grid place-items-center bg-ink transition-opacity duration-[400ms] ${fading ? "opacity-100" : "opacity-0"}`}>
+        {/* only seen when a slower phone needs a moment to prepare the next place */}
+        <p aria-hidden="true" className={`display text-display-sm transition-opacity ${fading ? "opacity-100 delay-700 duration-300" : "opacity-0 duration-0"}`}>
+          Opening the doors…
+        </p>
+      </div>
 
       {/* view controls */}
       {!failed && (

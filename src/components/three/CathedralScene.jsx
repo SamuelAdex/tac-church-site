@@ -27,6 +27,7 @@ import WatchContext from "./WatchContext";
 const SUN = new THREE.Vector3(-175, 96, 40);
 const CUT_FROM = 112; // just in front of the building
 const FADE_S = 0.42;
+const PHONE_MIRRORS = ["mall", "children", "teens"]; // reflections cost a second drawing, so phones keep only these
 
 // Which parts are built and shown for each zone
 const PARTS = {
@@ -129,7 +130,11 @@ function World({ stopId, night, still, light, screens, pins, zoom, effects, shar
     const fill = new THREE.HemisphereLight("#b9d3f2", "#8d8166", 1);
     const lamps = [0, 1, 2].map(() => new THREE.PointLight("#fff", 0, 90, 2));
     root.add(sky, sun, sun.target, fill, ...lamps);
-    return { mats, root, part, parts, sky, sun, fill, lamps };
+    // a speck to draw while the rest is being prepared (see `prime` below)
+    const speck = new THREE.Mesh(new THREE.PlaneGeometry(0.001, 0.001), new THREE.MeshBasicMaterial({ clippingPlanes: mats.paint.clippingPlanes }));
+    speck.frustumCulled = false;
+    speck.visible = false;
+    return { mats, root, part, parts, sky, sun, fill, lamps, speck };
   }, [light]);
 
   const mirror = useMemo(() => new Mirror(), []);
@@ -143,12 +148,12 @@ function World({ stopId, night, still, light, screens, pins, zoom, effects, shar
     const env = pm.fromScene(s, 0, 1, 3000);
     scene.environment = env.texture;
     scene.fog = new THREE.FogExp2("#d9c3a6", 0.0016);
-    gl.localClippingEnabled = true;
-    gl.shadowMap.enabled = true;
-    gl.shadowMap.type = THREE.PCFShadowMap;
     gl.shadowMap.autoUpdate = false;
+    gl.debug.checkShaderErrors = process.env.NODE_ENV !== "production"; // asking makes the browser stop and wait
     return () => {
       env.dispose();
+      w.speck.geometry.dispose();
+      w.speck.material.dispose();
       pm.dispose();
       CUT.constant = NO_CUT;
       w.root.traverse((o) => {
@@ -182,7 +187,7 @@ function World({ stopId, night, still, light, screens, pins, zoom, effects, shar
     };
   }, [controls]);
 
-  const s = useRef({ zone: null, stop: null, fade: 0, move: null, n: 0, cut: NO_CUT, aside: 0, dirty: true, frames: 0, t: 0 }).current;
+  const s = useRef({ zone: null, stop: null, fade: 0, move: null, n: 0, cut: NO_CUT, aside: 0, dirty: true, frames: 0, t: 0, prime: 0, held: 0 }).current;
 
   /** Build and show what a zone needs. */
   const enter = useCallback(
@@ -192,6 +197,8 @@ function World({ stopId, night, still, light, screens, pins, zoom, effects, shar
       for (const [name, g] of Object.entries(w.parts)) g.visible = need.includes(name);
       s.zone = zone;
       s.dirty = true;
+      if (light) s.prime = 1;
+      s.held = 0;
       if (w.parts.auditorium && !s.screens) {
         s.screens = true;
         const loader = new THREE.TextureLoader().setCrossOrigin("anonymous");
@@ -205,11 +212,13 @@ function World({ stopId, night, still, light, screens, pins, zoom, effects, shar
         );
       }
     },
-    [w, s, screens]
+    [w, s, screens, light]
   );
 
-  // Build the rooms quietly, one at a time, so stepping inside is instant.
+  // Build the rooms quietly, one at a time, so stepping inside is instant. On phones that would make
+  // the picture stutter, so each room is built in the dark on the way in instead.
   useEffect(() => {
+    if (light) return;
     const queue = ["frame", "auditorium", "mall", "rooms", "carpark", "earth"];
     let id = setTimeout(function next() {
       const name = queue.shift();
@@ -218,7 +227,7 @@ function World({ stopId, night, still, light, screens, pins, zoom, effects, shar
       id = setTimeout(next, 250);
     }, 2500);
     return () => clearTimeout(id);
-  }, [w]);
+  }, [w, light]);
 
   /** Where the camera should stand for a stop, allowing for tall phone screens. */
   const framing = useCallback(
@@ -279,12 +288,13 @@ function World({ stopId, night, still, light, screens, pins, zoom, effects, shar
       arrive(stop, { target: f.target, pos: away.add(f.target), fov: f.fov }, 3);
       return;
     }
-    if (outside(s.zone) && outside(stop.zone)) {
+    // phones cut to the cutaway through the dark: lifting the front redraws every shadow on every frame
+    if (outside(s.zone) && outside(stop.zone) && !(light && s.zone !== stop.zone)) {
       if (stop.zone === "cut" && s.zone !== "cut") {
         enter("cut");
         s.cut = CUT_FROM;
       } else if (stop.zone === "out" && s.zone === "cut" && still) enter("out");
-      onFade(false);
+      onFade(!!s.prime);
       arrive(stop, { target: controls.target, pos: camera.position, fov: camera.fov }, 2.6);
     } else {
       onFade(true);
@@ -317,13 +327,13 @@ function World({ stopId, night, still, light, screens, pins, zoom, effects, shar
         const f = framing(s.stop);
         const away = f.pos.clone().sub(f.target).multiplyScalar(outside(s.stop.zone) ? 1.25 : 1.04).applyAxisAngle(THREE.Object3D.DEFAULT_UP, outside(s.stop.zone) ? 0.4 : 0.55);
         arrive(s.stop, { target: f.target, pos: away.add(f.target), fov: f.fov + 5 }, 2.2);
-        onFade(false);
+        if (!s.prime) onFade(false);
       }
     }
 
     if (s.move) {
       const m = s.move;
-      m.t += dt / m.seconds;
+      if (!s.prime) m.t += dt / m.seconds;
       const e = smooth(smooth(Math.min(1, m.t)));
       controls.target.lerpVectors(m.from, m.to.target, e);
       tmp.sp.set(lerp(m.a.radius, m.b.radius, e), lerp(m.a.phi, m.b.phi, e), lerp(m.a.theta, m.b.theta, e));
@@ -355,6 +365,7 @@ function World({ stopId, night, still, light, screens, pins, zoom, effects, shar
       }
     }
     CUT.constant = s.cut;
+    gl.localClippingEnabled = !light || s.zone === "cut"; // testing every pixel against the cut is slow on phones
     if (parts.earth?.visible) parts.earth.position.z = s.cut + 0.02;
 
     // day to night
@@ -367,6 +378,7 @@ function World({ stopId, night, still, light, screens, pins, zoom, effects, shar
     sky.material.uniforms.uNight.value = n;
     sky.material.uniforms.uTime.value = s.t;
     sky.position.copy(camera.position);
+    sun.visible = out;
     sun.intensity = out ? lerp(3.5, 0.55, n) : 0;
     sun.color.lerpColors(tmp.a.set("#ffd0a0"), tmp.b.set("#7f9cd8"), n);
     fill.intensity = (out ? lerp(0.62, 0.36, n) : 0) + (indoor && !out ? indoor.fill + 0.25 : 0) + (s.zone === "cut" ? 0.35 : 0);
@@ -374,7 +386,7 @@ function World({ stopId, night, still, light, screens, pins, zoom, effects, shar
     fill.groundColor.set(out ? "#6d6656" : "#7a6552");
     scene.environmentIntensity = out ? lerp(0.5, 0.12, n) : 0.22;
     scene.fog.color.lerpColors(tmp.a.setRGB(0.47, 0.50, 0.49), tmp.b.setRGB(0.042, 0.032, 0.038), n); // the sky at the horizon
-    scene.fog.density = out ? 0.00095 / (size.width / size.height < 0.9 ? 1.5 : 1) : 0; // phones stand further back
+    scene.fog.density = out ? (light ? 0.00125 : 0.00095) / (size.width / size.height < 0.9 ? 1.5 : 1) : 0; // phones stand further back
     gl.setClearColor(out ? scene.fog.color : "#0b0a09");
     lamps.forEach((l, i) => {
       const c = indoor?.lamps[i];
@@ -394,9 +406,29 @@ function World({ stopId, night, still, light, screens, pins, zoom, effects, shar
       ext.userData.sign.color.lerpColors(tmp.a.set("#e9eef6"), tmp.b.set("#e8ff9a").multiplyScalar(1.6), n);
       ext.userData.rotor.rotation.y = s.t * 1.1;
     }
-    if (parts.site?.visible && !still) parts.site.userData.update(s.t);
+    // on phones the passers-by, specks in the cutaway, stand still there
+    if (parts.site?.visible && !still && !(light && s.zone === "cut")) parts.site.userData.update(s.t);
 
-    if (s.dirty) {
+    // Phones prepare a new place in the dark: every shader starts compiling at once and the browser works
+    // on them side by side. Drawing straight away would make it finish them one after another.
+    if (s.prime) {
+      s.held += raw;
+      if (s.prime === 1) s.prime = 2; // draw only the speck once, which tells three.js if the cutaway is on
+      else if (s.prime === 2) {
+        s.prime = 3;
+        w.root.visible = true;
+        const show = [sky, ...Object.values(parts)].filter((o) => o.visible);
+        show.forEach((o) => gl.compile(o, camera, scene));
+        if (PHONE_MIRRORS.includes(s.zone)) mirror.prepare(gl, () => show.forEach((o) => gl.compile(o, camera, scene)));
+      } else if (s.held > 8 || gl.info.programs.every((p) => p.isReady())) {
+        s.prime = 0;
+        if (!s.fade) onFade(false);
+      }
+    }
+    w.root.visible = !s.prime;
+    w.speck.visible = !!s.prime;
+
+    if (s.dirty && !s.prime) {
       gl.shadowMap.needsUpdate = true;
       s.dirty = false;
     }
@@ -411,26 +443,29 @@ function World({ stopId, night, still, light, screens, pins, zoom, effects, shar
 
     // post effects: light in the air, and the colour grade
     camera.updateMatrixWorld();
-    const v = effects.air.uniforms;
-    v.get("uToWorld").value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse);
-    v.get("uEye").value.copy(camera.position);
-    v.get("uClock").value = s.t;
-    v.get("uShadow").value = sun.shadow.map?.texture ?? null;
-    v.get("uShadowMatrix").value.copy(sun.shadow.matrix);
-    v.get("uSunDir").value.copy(SUN).normalize();
-    v.get("uSunColor").value.copy(sun.color);
-    v.get("uSun").value = s.zone === "out" && sun.shadow.map ? lerp(0.13, 0.01, n) : 0;
-    v.get("uStage").value = s.zone === "auditorium" ? 0.15 : 0;
-    if (parts.auditorium) parts.auditorium.userData.beams.visible = s.zone === "cut";
-    if (out) effects.grade.set(GRADES.day, GRADES.night, n);
-    else effects.grade.set(s.zone === "auditorium" ? GRADES.hall : GRADES.room, GRADES.room, 0);
+    if (effects) {
+      const v = effects.air.uniforms;
+      v.get("uToWorld").value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse);
+      v.get("uEye").value.copy(camera.position);
+      v.get("uClock").value = s.t;
+      v.get("uShadow").value = sun.shadow.map?.texture ?? null;
+      v.get("uShadowMatrix").value.copy(sun.shadow.matrix);
+      v.get("uSunDir").value.copy(SUN).normalize();
+      v.get("uSunColor").value.copy(sun.color);
+      v.get("uSun").value = s.zone === "out" && sun.shadow.map ? lerp(0.13, 0.01, n) : 0;
+      v.get("uStage").value = s.zone === "auditorium" ? 0.15 : 0;
+      if (out) effects.grade.set(GRADES.day, GRADES.night, n);
+      else effects.grade.set(s.zone === "auditorium" ? GRADES.hall : GRADES.room, GRADES.room, 0);
+    }
+    // phones have no volumetric pass, so the simple beams stay on
+    if (parts.auditorium) parts.auditorium.userData.beams.visible = s.zone === "cut" || !effects;
 
     // the polished floor or water in view
     REFLECT.uTime.value = s.t;
-    if (FLOOR[s.zone] !== undefined && camera.position.y > FLOOR[s.zone] + 0.1) {
+    if (!s.prime && FLOOR[s.zone] !== undefined && (!light || PHONE_MIRRORS.includes(s.zone)) && camera.position.y > FLOOR[s.zone] + 0.1) {
       // slower devices redraw the reflection every other frame; it stays lined up in between
-      if (sharp || s.frames % 2 === 0 || s.mirrored !== s.zone) {
-        const k = sharp ? 0.5 : 0.33;
+      if ((sharp && !light) || s.frames % 2 === 0 || s.mirrored !== s.zone) {
+        const k = sharp && !light ? 0.5 : 0.33;
         s.mirrored = s.zone;
         mirror.resize(Math.round(size.width * k), Math.round(size.height * k));
         mirror.render(gl, scene, camera, FLOOR[s.zone], [parts.site, parts.auditorium?.userData.audience].filter(Boolean));
@@ -444,7 +479,7 @@ function World({ stopId, night, still, light, screens, pins, zoom, effects, shar
     for (const stop of stops) {
       const el = pins.current[stop.id];
       if (!el) continue;
-      const at = stop.id !== s.stop.id && !s.move && !s.fade && s.zone === s.stop.zone && stop.pin?.[s.zone];
+      const at = stop.id !== s.stop.id && !s.prime && !s.move && !s.fade && s.zone === s.stop.zone && stop.pin?.[s.zone];
       if (at) {
         tmp.v.set(...at).project(camera);
         const x = (tmp.v.x * 0.5 + 0.5) * size.width;
@@ -455,10 +490,15 @@ function World({ stopId, night, still, light, screens, pins, zoom, effects, shar
       } else el.dataset.on = "0";
     }
 
-    if (++s.frames === 3) onReady();
+    if (!s.prime && ++s.frames === 3) onReady();
   });
 
-  return <primitive object={w.root} />;
+  return (
+    <>
+      <primitive object={w.root} />
+      <primitive object={w.speck} />
+    </>
+  );
 }
 
 /** Lowers the resolution a notch when the device can't keep up. */
@@ -480,7 +520,7 @@ function KeepSmooth({ onSlow }) {
   return null;
 }
 
-export default function CathedralScene({ stopId, night, screens, pins, zoom, onReady, onFade }) {
+export default function CathedralScene({ stopId, night, screens, pins, zoom, paused, onReady, onFade }) {
   const [device, setDevice] = useState(null);
   const [dpr, setDpr] = useState(1);
   const [slow, setSlow] = useState(false);
@@ -488,35 +528,40 @@ export default function CathedralScene({ stopId, night, screens, pins, zoom, onR
   const onLost = useCallback(() => setLosses((n) => n + 1), []);
 
   useEffect(() => {
-    const small = Math.min(window.innerWidth, window.innerHeight) < 700;
+    // phones and tablets: small, or worked by touch alone
+    const small = Math.min(window.innerWidth, window.innerHeight) < 700 || window.matchMedia("(hover: none) and (pointer: coarse)").matches;
     setDevice({ small, still: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
-    setDpr(Math.min(window.devicePixelRatio || 1, small ? 1.6 : 1.75));
+    setDpr(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75));
   }, []);
 
-  const effects = useMemo(() => device && { air: new VolumetricLight(device.small || slow ? 6 : 12), grade: new ColorGrade() }, [device, slow]);
+  const light = !!device && (device.small || losses > 0);
+  const effects = useMemo(() => (device && !light ? { air: new VolumetricLight(slow ? 6 : 12), grade: new ColorGrade() } : null), [device, light, slow]);
 
   if (losses > 1) throw new Error("WebGL context lost twice"); // caught by the page, which shows a picture instead
   if (!device) return null;
-  const light = device.small || losses > 0;
 
   return (
     <Canvas
       key={losses}
       dpr={losses ? Math.min(dpr, 1) : dpr}
-      gl={{ antialias: false, powerPreference: "high-performance", alpha: false, stencil: false }}
+      shadows={light ? "basic" : "percentage"} // set here because Canvas resets them whenever it renders
+      frameloop={paused ? "demand" : "always"}
+      gl={{ antialias: light, powerPreference: "high-performance", alpha: false, stencil: false, ...(light && { toneMapping: THREE.CustomToneMapping }) }}
       camera={{ fov: 40, near: 1.5, far: 3200, position: [120, 130, 260] }}
       style={{ touchAction: "none" }}
     >
       <WatchContext onLost={onLost} />
-      <World stopId={stopId} night={night} still={device.still} light={light} screens={screens} pins={pins} zoom={zoom} effects={effects} sharp={!light && !slow} onReady={onReady} onFade={onFade} />
-      <KeepSmooth onSlow={() => (setSlow(true), setDpr((d) => Math.max(0.7, d - 0.25)))} />
-      <EffectComposer key={`${dpr}${slow}`} multisampling={light || slow ? 2 : 4} disableNormalPass>
-        <primitive object={effects.air} />
-        <Bloom mipmapBlur intensity={0.75} luminanceThreshold={1} luminanceSmoothing={0.25} radius={0.66} />
-        <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-        <primitive object={effects.grade} />
-        <Vignette offset={0.3} darkness={0.42} />
-      </EffectComposer>
+      <World stopId={stopId} night={night} still={device.still} light={light} screens={screens} pins={pins} zoom={zoom} effects={effects} sharp={!slow} onReady={onReady} onFade={onFade} />
+      <KeepSmooth onSlow={() => (setSlow(true), setDpr((d) => Math.max(light ? 0.85 : 0.7, d - 0.25)))} />
+      {effects && (
+        <EffectComposer key={`${dpr}${slow}`} multisampling={slow ? 2 : 4} disableNormalPass>
+          <primitive object={effects.air} />
+          <Bloom mipmapBlur intensity={0.75} luminanceThreshold={1} luminanceSmoothing={0.25} radius={0.66} />
+          <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+          <primitive object={effects.grade} />
+          <Vignette offset={0.3} darkness={0.42} />
+        </EffectComposer>
+      )}
     </Canvas>
   );
 }

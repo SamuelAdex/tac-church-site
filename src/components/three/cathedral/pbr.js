@@ -14,7 +14,7 @@ const mod = (a, n) => ((a % n) + n) % n;
 function tiling(seed) {
   const rnd = seeded(seed);
   const table = Float32Array.from({ length: 4096 }, rnd);
-  const at = (x, y, px, py) => table[(mod(x, px) * 71 + mod(y, py) * 313) & 4095];
+  const at = (x, y, px, py) => table[((x === px ? 0 : x) * 71 + (y === py ? 0 : y) * 313) & 4095]; // u and v stay below 1
   return (u, v, px, py = px) => {
     const x = u * px;
     const y = v * py;
@@ -86,7 +86,7 @@ function pack(kind) {
   t.magFilter = THREE.LinearFilter;
   t.minFilter = THREE.LinearMipmapLinearFilter;
   t.generateMipmaps = true;
-  t.anisotropy = 8;
+  t.anisotropy = 4;
   t.needsUpdate = true;
   return t;
 }

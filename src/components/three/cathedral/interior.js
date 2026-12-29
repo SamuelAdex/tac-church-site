@@ -153,7 +153,7 @@ export function buildAuditorium(mats, light) {
     }
   }
   const audience = new THREE.Group();
-  audience.add(scatter(chair(), mats.flat, seats, { cast: false }), crowd(mats, people, 29));
+  audience.add(scatter(chair(), mats.flat, seats, { cast: false }), crowd(mats, people, 29, light ? 0 : 1));
   group.add(audience);
   group.userData.audience = audience;
 
@@ -163,7 +163,7 @@ export function buildAuditorium(mats, light) {
   choir.push({ p: [0, HALL.floor + 1.6, S + 3.4], turn: 0, s: 1.12 });
   group.add(crowd(mats, choir, 4));
 
-  // Beams falling on the altar. These cones stand in for the volumetric ones in the cutaway.
+  // Beams falling on the altar. These cones stand in for the volumetric ones in the cutaway and on phones.
   const beams = new THREE.Group();
   group.add(beams);
   group.userData.beams = beams;
@@ -174,7 +174,7 @@ export function buildAuditorium(mats, light) {
     blending: THREE.AdditiveBlending,
     clipping: true,
     clippingPlanes: mats.paint.clippingPlanes,
-    uniforms: { uColor: { value: new THREE.Color("#ffdfae") } },
+    uniforms: { uColor: { value: new THREE.Color("#ffdfae").multiplyScalar(light ? 0.3 : 1) } },
     vertexShader: `
       #include <clipping_planes_pars_vertex>
       varying vec2 vUv; varying vec3 vN; varying vec3 vV;
@@ -192,6 +192,8 @@ export function buildAuditorium(mats, light) {
         #include <clipping_planes_fragment>
         float edge = pow(clamp(abs(dot(normalize(vN), normalize(vV))), 0.0001, 1.0), 2.2);
         gl_FragColor = vec4(uColor * edge * pow(clamp(vUv.y, 0.0001, 1.0), 1.6) * 0.26, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
       }`,
   });
   for (const [x, tx] of BEAMS) {

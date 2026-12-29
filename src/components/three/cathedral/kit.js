@@ -120,7 +120,9 @@ export function lettering(text, w = 2048, h = 160) {
 
 export function makeMaterials(light) {
   const std = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, clippingPlanes: CLIP, clipShadows: true, ...o });
-  const coat = (o) => new THREE.MeshPhysicalMaterial({ vertexColors: true, side: THREE.DoubleSide, clippingPlanes: CLIP, clipShadows: true, ...o });
+  // Clear coat is a second layer of reflections; phones get the same surface without the lacquer
+  const coat = ({ clearcoat, clearcoatRoughness, ...o }) =>
+    light ? std(o) : new THREE.MeshPhysicalMaterial({ vertexColors: true, side: THREE.DoubleSide, clippingPlanes: CLIP, clipShadows: true, clearcoat, clearcoatRoughness, ...o });
   // Rough surfaces use cheaper lighting on phones; the textures are the same
   const matte = (o) => new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, clippingPlanes: CLIP, clipShadows: true, ...o });
   const rough = (o) => (light ? matte({}) : std(o));
@@ -137,7 +139,7 @@ export function makeMaterials(light) {
     metal: finish(coat({ roughness: 0.42, metalness: 0.35, clearcoat: 0.7, clearcoatRoughness: 0.16 }), { kind: "metal", tile: 6, bump: 0.4, sawn: true }),
     polish: finish(coat({ roughness: 0.4, clearcoat: 1, clearcoatRoughness: 0.08 }), { mirror: 0.16, blur: 1, sawn: true }),
     water: finish(std({ roughness: 0.08, metalness: 0.1 }), { mirror: 0.38, blur: 0.5, water: true, sawn: true }),
-    car: coat({ roughness: 0.38, metalness: 0.3, clearcoat: 1, clearcoatRoughness: 0.05, flatShading: true }),
+    car: light ? matte({ flatShading: true }) : coat({ roughness: 0.38, metalness: 0.3, clearcoat: 1, clearcoatRoughness: 0.05, flatShading: true }),
     slope: finish(matte({}), { kind: "plaster", tile: 2, bump: 0.8 }), // open sheets, which have no inside to paint
     glass: coat({ ...windows, roughness: 0.2, metalness: 0.6, clearcoat: 1, clearcoatRoughness: 0.03 }),
     roof: matte({ map: roofTexture() }),
@@ -291,13 +293,13 @@ export const SKIN = ["#4a2c1a", "#5b3822", "#6d4428", "#3a2214"];
 export const CLOTHES = ["#f4f1ea", "#c8f031", "#d9472b", "#2f57b8", "#f2b632", "#7b3fa0", "#1f8a70", "#ef7f9b", "#23262e", "#e9e2d2"];
 
 /** A crowd from [{p, turn}]: clothes and heads are separate so each keeps its own colour. */
-export function crowd(mats, spots, seed = 3) {
+export function crowd(mats, spots, seed = 3, detail = 1) {
   const rnd = seeded(seed);
   const pick = (a) => a[Math.floor(rnd() * a.length)];
   const group = new THREE.Group();
   const people = spots.map((s) => ({ s: 0.92 + rnd() * 0.16, ...s }));
   group.add(scatter(personModel.body(), mats.flat, people.map((x) => ({ ...x, color: pick(CLOTHES) }))));
-  const heads = scatter(withWhite(personModel.head()), mats.flat, people.map((x) => ({ ...x, color: pick(SKIN) })));
+  const heads = scatter(withWhite(personModel.head(detail)), mats.flat, people.map((x) => ({ ...x, color: pick(SKIN) })));
   group.add(heads);
   return group;
 }
