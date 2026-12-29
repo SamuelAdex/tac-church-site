@@ -20,7 +20,7 @@ export default function BuildingProject() {
       <div className="shell flex min-h-[92svh] flex-col justify-end py-16 lg:justify-center lg:py-28">
         <div className="max-w-2xl">
           <SplitReveal className="display text-display-lg text-balance">
-            Help us build the <span className="accent text-lemon-grad">cathedral.</span>
+            Be Part of this Building <span className="accent text-lemon-grad">Legacy.</span>
           </SplitReveal>
           <Reveal as="p" delay={160} className="mt-6 max-w-lg text-lg leading-relaxed text-paper/80 text-pretty">
             A home for worship, children, teens and the whole community. Walk around it, step inside every floor, and
