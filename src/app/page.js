@@ -1,6 +1,7 @@
 import About from "@/components/ui/About";
 import Banner from "@/components/ui/Banner";
 import Bishop from "@/components/ui/Bishop";
+import BuildingProject from "@/components/ui/BuildingProject";
 import Events from "@/components/ui/Events";
 import FeaturedEvent from "@/components/ui/FeaturedEvent";
 import Footer from "@/components/ui/Footer";
@@ -28,6 +29,7 @@ export default function Home() {
         <Banner />
         <Welcome />
         <Visit />
+        <BuildingProject />
         <FeaturedEvent />
         <About />
         <Watch />

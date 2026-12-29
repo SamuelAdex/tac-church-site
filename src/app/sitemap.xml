@@ -5,4 +5,9 @@
     <changefreq>yearly</changefreq>
     <priority>1</priority>
   </url>
+  <url>
+    <loc>https://thearenaofchampions.org/cathedral</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

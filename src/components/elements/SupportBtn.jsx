@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import { buildingAccount } from "@/utils/cathedral";
 import { AccountCard } from "./AccountCard";
 
 // Paystack touches `window`, so it is only loaded in the browser.
@@ -16,7 +17,10 @@ const ACCOUNTS = [
   { label: "Church building project", number: "0913759146", bank: "NUBAN: Church Building Project" },
 ];
 
-const SupportUsButton = ({ setIsPaymentModal }) => {
+const QUICK = [5000, 20000, 50000, 100000];
+
+/** `building`: gifts for the cathedral only. Shows its own account and labels the payment in Paystack. */
+const SupportUsButton = ({ setIsPaymentModal, building = false }) => {
   const publicKey = process.env.NEXT_PUBLIC_PAYSTACK_KEY;
   const [amount, setAmount] = useState("");
   const [email, setEmail] = useState("");
@@ -34,6 +38,9 @@ const SupportUsButton = ({ setIsPaymentModal }) => {
     reference: `${Date.now()}`,
     currency: "NGN",
     publicKey,
+    ...(building && {
+      metadata: { custom_fields: [{ display_name: "Purpose", variable_name: "purpose", value: "Church building project" }] },
+    }),
     text: "Give securely with Paystack",
     onSuccess: () => {
       toast("Thank you for giving. God bless you.");
@@ -46,8 +53,8 @@ const SupportUsButton = ({ setIsPaymentModal }) => {
 
   return (
     <div className="p-7 md:p-10">
-      <p className="eyebrow text-ember">Give</p>
-      <h3 className="display mt-3 text-display-sm">Thank you for sowing.</h3>
+      <p className="eyebrow text-ember">{building ? "Church building project" : "Give"}</p>
+      <h3 className="display mt-3 text-display-sm">{building ? "Help us raise the walls." : "Thank you for sowing."}</h3>
 
       <div className="mt-8 flex gap-6 border-b border-ink/15" role="tablist">
         {tabs.map((t, i) => (
@@ -82,6 +89,23 @@ const SupportUsButton = ({ setIsPaymentModal }) => {
               onChange={(e) => setAmount(e.target.value.replace(/[^\d.]/g, ""))}
             />
           </label>
+          {building && (
+            <div className="!mt-4 flex flex-wrap gap-2">
+              {QUICK.map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => setAmount(String(n))}
+                  aria-pressed={naira === n}
+                  className={`tabular rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                    naira === n ? "border-ink bg-ink text-paper" : "border-ink/20 hover:border-ink"
+                  }`}
+                >
+                  ₦{n.toLocaleString("en-NG")}
+                </button>
+              ))}
+            </div>
+          )}
           {isClient && (
             <PaystackButton
               {...componentProps}
@@ -93,9 +117,13 @@ const SupportUsButton = ({ setIsPaymentModal }) => {
         </div>
       ) : (
         <div className="mt-6 max-h-[22rem] divide-y divide-ink/10 overflow-y-auto">
-          {ACCOUNTS.map((a) => (
-            <AccountCard key={a.number} label={a.label} accountName="THE ARENA OF CHAMPIONS" accountNumber={a.number} bankName={a.bank} />
-          ))}
+          {building && (
+            <AccountCard label="Church building project" accountName={buildingAccount.name} accountNumber={buildingAccount.number} bankName={buildingAccount.bank} />
+          )}
+          {!building &&
+            ACCOUNTS.map((a) => (
+              <AccountCard key={a.number} label={a.label} accountName="THE ARENA OF CHAMPIONS" accountNumber={a.number} bankName={a.bank} />
+            ))}
         </div>
       )}
     </div>

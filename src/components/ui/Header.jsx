@@ -11,6 +11,7 @@ const NAV = [
   { href: "/#visit", label: "Services" },
   { href: "/#events", label: "Events" },
   { href: "/school-of-ministry", label: "School of Ministry" },
+  { href: "/cathedral", label: "Cathedral" },
   { href: "/#give", label: "Give" },
 ];
 
@@ -48,13 +49,13 @@ export default function Header() {
           <Image src={logoHorizontal} alt="" className="h-9 w-auto md:h-10" sizes="180px" priority />
         </Link>
 
-        <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-4 lg:flex xl:gap-9" aria-label="Main">
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] opacity-75 transition-opacity hover:opacity-100">
+            <Link key={item.href} href={item.href} className="whitespace-nowrap text-[0.7rem] font-semibold uppercase tracking-[0.18em] opacity-75 transition-opacity hover:opacity-100">
               {item.label}
             </Link>
           ))}
-          <Link href="/#prayer" className="btn-lemon !py-2.5">
+          <Link href="/#prayer" className="btn-lemon whitespace-nowrap !py-2.5">
             Prayer request
           </Link>
         </nav>

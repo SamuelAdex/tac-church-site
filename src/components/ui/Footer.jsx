@@ -21,6 +21,7 @@ const COLUMNS = [
       { href: "/#prayer", label: "Prayer request" },
       { href: "/#testimonies", label: "Share a testimony" },
       { href: "/#give", label: "Give" },
+      { href: "/cathedral", label: "Cathedral project" },
       { href: "/school-of-ministry", label: "School of Ministry" },
     ],
   },

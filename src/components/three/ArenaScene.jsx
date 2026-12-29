@@ -8,6 +8,7 @@ import { ToneMappingMode } from "postprocessing";
 import { ARENA_READY, onIntroDone } from "@/utils/introSignal";
 import { U, range, smooth } from "./arena/shared";
 import Lights from "./arena/Lights";
+import WatchContext from "./WatchContext";
 import People from "./arena/People";
 import Stadium from "./arena/Stadium";
 
@@ -113,26 +114,6 @@ function KeepSmooth({ state, onSlow }) {
     c.slow = 0;
     onSlow();
   });
-  return null;
-}
-
-/**
- * Weak GPUs can drop the WebGL context. Three.js can't fully rebuild this scene in place, so
- * start a fresh one at lower quality; if that is lost too, give up and let the hero show its photo.
- */
-function WatchContext({ onLost }) {
-  const gl = useThree((s) => s.gl);
-  useEffect(() => {
-    const el = gl.domElement;
-    let live = true;
-    // R3F drops the context itself when it unmounts, after this cleanup has run
-    const lost = () => live && onLost();
-    el.addEventListener("webglcontextlost", lost);
-    return () => {
-      live = false;
-      el.removeEventListener("webglcontextlost", lost);
-    };
-  }, [gl, onLost]);
   return null;
 }
 

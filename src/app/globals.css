@@ -409,3 +409,26 @@
     animation: none;
   }
 }
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Labels pinned to the 3D cathedral. The scene moves .pin and switches data-on (see CathedralScene.jsx). */
+.pin {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s,
+    visibility 0.35s;
+}
+.pin[data-on="1"] {
+  opacity: 1;
+  visibility: visible;
+}
+.pin-label {
+  @apply pointer-events-auto flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-xs font-semibold transition-colors hover:bg-paper hover:text-ink;
+}
